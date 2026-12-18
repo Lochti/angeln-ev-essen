@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c1618" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=yes" />
+  <title>A.N.G.E.L.N. e.V. Essen — Vereinsportal &amp; App</title>
+  <style>
+    :root {
+      --bg: #0c1618;
+      --bg-elev: #0f1b1e;
+      --card: #132023;
+      --card-hover: #17272b;
+      --border: #1f3337;
+      --text: #f2ede3;
+      --muted: #8fa3a7;
+      --gold: #d4a359;
+      --gold-soft: rgba(212, 163, 89, 0.14);
+      --cream: #f2ede3;
+      --cream-text: #0c1618;
+      --danger: #e06c75;
+      --danger-soft: rgba(224, 108, 117, 0.14);
+      --success: #6bbd8c;
+      --success-soft: rgba(107, 189, 140, 0.14);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+    }
+
+    body.light-mode {
+      --bg: #f4f0e8;
+      --bg-elev: #ebe5d9;
+      --card: #ffffff;
+      --card-hover: #faf7f2;
+      --border: #d9d0c1;
+      --text: #102024;
+      --muted: #566b70;
+      --cream: #102024;
+      --cream-text: #f2ede3;
+      --shadow: 0 10px 28px rgba(12, 22, 24, 0.08);
+    }
+
+    body.night-water-mode {
+      --bg: #050505;
+      --bg-elev: #0b0808;
+      --card: #110b0b;
+      --card-hover: #181010;
+      --border: #2a1818;
+      --text: #d97b6c;
+      --muted: #9e5a50;
+      --gold: #c95f4f;
+      --gold-soft: rgba(201, 95, 79, 0.14);
+      --cream: #b84b3e;
+      --cream-text: #050505;
+      --danger: #e06c75;
+      --success: #c9855b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      padding-bottom: env(safe-area-inset-bottom);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font-family: inherit; font-size: 0.95rem; color: inherit; touch-action: manipulation; }
+    button { cursor: pointer; border: none; background: none; }
+    a { color: inherit; text-decoration: none; }
+    .hidden { display: none !important; }
+    .serif { font-family: var(--serif); }
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+    .page-title { font-family: var(--serif); font-size: clamp(1.75rem, 3.2vw, 2.35rem); font-weight: 600; line-height: 1.2; }
+    .page-sub { color: var(--muted); font-size: 0.95rem; margin-top: 0.35rem; }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .section-title { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; }
+
+    /* Topbar & Subnav */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(12, 22, 24, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    body.light-mode .topbar { background: rgba(244, 240, 232, 0.95); }
+    body.night-water-mode .topbar { background: rgba(5, 5, 5, 0.96); }
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto; padding: 0.7rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.85rem; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 0.65rem; cursor: pointer; }
+    .brand-text { font-family: var(--serif); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.03em; white-space: nowrap; }
+    .brand-text span { color: var(--gold); font-family: var(--sans); font-size: 0.72rem; font-weight: 700; margin-left: 0.15rem; }
+    .role-switcher {
+      display: flex; align-items: center; background: var(--bg-elev);
+      border: 1px solid var(--border); border-radius: 999px; padding: 0.22rem; gap: 0.2rem; flex-wrap: wrap;
+    }
+    .role-btn {
+      padding: 0.42rem 0.9rem; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
+      color: var(--muted); transition: all 0.2s ease; white-space: nowrap;
+    }
+    .role-btn:hover { color: var(--text); }
+    .role-btn.active { background: var(--cream); color: var(--cream-text); }
+    .topbar-actions { display: flex; align-items: center; gap: 0.45rem; }
+
+    .subnav { background: var(--bg-elev); border-bottom: 1px solid var(--border); }
+    .subnav-inner {
+      max-width: 1180px; margin: 0 auto; padding: 0.55rem 1.25rem;
+      display: flex; align-items: center; gap: 0.4rem; overflow-x: auto;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .subnav-inner::-webkit-scrollbar { display: none; }
+    .subnav-btn {
+      padding: 0.42rem 0.95rem; border-radius: 999px; font-size: 0.86rem; font-weight: 500;
+      color: var(--muted); white-space: nowrap; transition: all 0.18s ease;
+    }
+    .subnav-btn:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    .subnav-btn.active { background: var(--cream); color: var(--cream-text); font-weight: 600; }
+
+    /* Container & Grid */
+    .container { max-width: 1140px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.35rem; transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .card-hover:hover { border-color: var(--gold); background: var(--card-hover); }
+    .grid { display: grid; gap: 1rem; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    /* Buttons, Badges, Forms */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.58rem 1.15rem; border-radius: 999px; font-weight: 600; font-size: 0.88rem;
+      transition: all 0.18s ease; white-space: nowrap;
+    }
+    .btn-primary { background: var(--cream); color: var(--cream-text); }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); background: transparent; }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-danger { border: 1px solid rgba(224,108,117,0.4); color: var(--danger); padding: 0.38rem 0.78rem; font-size: 0.8rem; }
+    .btn-danger:hover { background: var(--danger-soft); }
+    .btn-icon {
+      padding: 0.42rem 0.72rem; border-radius: 999px; border: 1px solid var(--border);
+      font-size: 0.8rem; font-weight: 600; color: var(--muted);
+    }
+    .btn-icon:hover { color: var(--text); border-color: var(--gold); }
+    .btn-icon.active { background: var(--gold-soft); color: var(--gold); border-color: var(--gold); }
+
+    .badge {
+      display: inline-flex; align-items: center; padding: 0.18rem 0.58rem; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 600; background: var(--bg-elev); border: 1px solid var(--border); color: var(--muted);
+    }
+    .badge-gold { background: var(--gold-soft); border-color: rgba(212,163,89,0.4); color: var(--gold); }
+    .badge-success { background: var(--success-soft); border-color: rgba(107,189,140,0.4); color: var(--success); }
+    .badge-danger { background: var(--danger-soft); border-color: rgba(224,108,117,0.4); color: var(--danger); }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .pill-btn {
+      padding: 0.4rem 0.88rem; border-radius: 999px; border: 1px solid var(--border);
+      font-size: 0.82rem; font-weight: 500; color: var(--muted); background: var(--bg-elev);
+    }
+    .pill-btn:hover { border-color: var(--gold); color: var(--text); }
+    .pill-btn.active { background: var(--cream); color: var(--cream-text); border-color: var(--cream); font-weight: 600; }
+
+    .field { display: flex; flex-direction: column; gap: 0.32rem; margin-bottom: 0.85rem; }
+    .field label { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+    .input, .select, .textarea {
+      width: 100%; background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 0.62rem 0.85rem; color: var(--text); outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--gold); }
+    .textarea { min-height: 82px; resize: vertical; }
+
+    .kpi-value { font-family: var(--serif); font-size: 1.85rem; font-weight: 700; margin-top: 0.15rem; }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .permit-bar {
+      background: rgba(242, 237, 227, 0.1); border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.6rem 0.85rem; margin: 0.8rem 0; font-size: 0.86rem;
+    }
+    .event-row {
+      display: flex; gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid var(--border);
+    }
+    .event-row:last-child { border-bottom: none; }
+    .event-date { min-width: 100px; font-weight: 700; font-size: 0.84rem; color: var(--gold); }
+    .event-title { font-weight: 600; font-size: 0.95rem; }
+    .event-desc { font-size: 0.82rem; color: var(--muted); }
+
+    .hero-public {
+      background: linear-gradient(135deg, #102429 0%, #163036 100%);
+      border: 1px solid var(--border); border-radius: 18px; padding: 2rem; margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 1.75rem; flex-wrap: wrap;
+    }
+    body.light-mode .hero-public {
+      background: linear-gradient(135deg, #ffffff 0%, #ebe5d9 100%);
+    }
+    body.night-water-mode .hero-public {
+      background: linear-gradient(135deg, #0b0808 0%, #140c0c 100%);
+    }
+    .hero-cream {
+      background: var(--cream); color: var(--cream-text); border-radius: 18px;
+      padding: 1.75rem; border: 1px solid var(--border);
+    }
+    .hero-cream .eyebrow { color: #8c6223; }
+    .empty-state {
+      text-align: center; padding: 3rem 1.25rem; border: 1px dashed var(--border);
+      border-radius: var(--radius); color: var(--muted);
+    }
+    .empty-state h3 { color: var(--text); font-family: var(--serif); margin: 0.65rem 0 0.25rem; }
+    .empty-state p { margin-bottom: 1rem; font-size: 0.9rem; }
+
+    .stat-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .stat-table th, .stat-table td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--border); }
+    .stat-table th { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(4px);
+      z-index: 100; display: flex; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      width: 100%; max-width: 600px; max-height: 88dvh; overflow-y: auto; padding: 1.5rem; box-shadow: var(--shadow);
+    }
+    .toast {
+      position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+      background: var(--cream); color: var(--cream-text); padding: 0.65rem 1.25rem;
+      border-radius: 999px; font-weight: 600; font-size: 0.88rem; z-index: 200; box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 900px) {
+      .grid-4, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .topbar-inner { justify-content: center; padding: 0.65rem max(0.85rem, env(safe-area-inset-left)); }
+      .container { padding: 1.15rem max(0.85rem, env(safe-area-inset-left)) 3.5rem; }
+      input, select, textarea { font-size: 16px !important; }
+      .hero-public, .hero-cream, .card { padding: 1.25rem 1.1rem; }
+      .role-switcher { width: 100%; justify-content: center; }
+      .role-btn { padding: 0.42rem 0.7rem; font-size: 0.8rem; }
+      .stat-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    }
+    @media print {
+      .topbar, .subnav, .no-print { display: none !important; }
+      body { background: #fff; color: #000; }
+      .card { border: 1px solid #ccc; background: #fff; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="setArea('public')">
+        <svg width="42" height="42" viewBox="0 0 120 120" aria-label="A.N.G.E.L.N. e.V. Essen Logo">
+          <defs>
+            <path id="nav-top-arc" d="M 11 60 A 49 49 0 0 1 109 60" />
+            <path id="nav-bot-arc" d="M 11 60 A 49 49 0 0 0 109 60" />
+          </defs>
+          <circle cx="60" cy="60" r="57" fill="#0d3b66" stroke="#d4a359" stroke-width="3" />
+          <circle cx="60" cy="60" r="41" fill="none" stroke="#ffffff" stroke-width="1.5" />
+          <text font-size="10.2" font-weight="700" fill="#f2ede3" letter-spacing="1.1">
+            <textPath href="#nav-top-arc" startOffset="50%" text-anchor="middle" dominant-baseline="central">A.N.G.E.L.N. e.V.</textPath>
+          </text>
+          <text font-size="10.2" font-weight="700" fill="#d4a359" letter-spacing="2.4">
+            <textPath href="#nav-bot-arc" startOffset="50%" text-anchor="middle" dominant-baseline="central">ESSEN</textPath>
+          </text>
+          <text x="60" y="37" text-anchor="middle" font-size="8.6" fill="#f2ede3"><tspan fill="#d4a359" font-weight="700">A</tspan>ngeln</text>
+          <text x="60" y="46.5" text-anchor="middle" font-size="8.6" fill="#f2ede3"><tspan fill="#d4a359" font-weight="700">N</tspan>atur</text>
+          <text x="60" y="56" text-anchor="middle" font-size="8.6" fill="#f2ede3"><tspan fill="#d4a359" font-weight="700">G</tspan>esundheit</text>
+          <text x="60" y="65.5" text-anchor="middle" font-size="8.6" fill="#f2ede3"><tspan fill="#d4a359" font-weight="700">E</tspan>rleben</text>
+          <text x="60" y="75" text-anchor="middle" font-size="8.6" fill="#f2ede3"><tspan fill="#d4a359" font-weight="700">L</tspan>ernen</text>
+          <text x="60" y="84.5" text-anchor="middle" font-size="8.6" fill="#f2ede3"><tspan fill="#d4a359" font-weight="700">N</tspan>utzen</text>
+        </svg>
+        <div class="brand-text">A.N.G.E.L.N. <span>e.V.</span></div>
+      </div>
+
+      <nav class="role-switcher" aria-label="Bereich wechseln">
+        <button class="role-btn active" id="role-public" onclick="setArea('public')">Öffentlich</button>
+        <button class="role-btn" id="role-member" onclick="setArea('member')">Mitglieder</button>
+        <button class="role-btn" id="role-admin" onclick="setArea('admin')">Vorstand / Admin</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn-icon" id="btn-night-water" onclick="toggleNightWaterMode()" title="Nachtmodus am Wasser">🌙 Nacht</button>
+        <button class="btn-icon" id="btn-theme" onclick="toggleTheme()" title="Hell / Dunkel">☀</button>
+        <button class="btn btn-outline" id="btn-auth" style="padding:0.4rem 0.85rem; font-size:0.82rem;" onclick="handleAuthButton()">Login</button>
+      </div>
+    </div>
+
+    <!-- Member Subnav -->
+    <div class="subnav hidden" id="member-subnav">
+      <div class="subnav-inner">
+        <button class="subnav-btn active" data-mtab="start" onclick="setMemberTab('start')">Start</button>
+        <button class="subnav-btn" data-mtab="fangbuch" onclick="setMemberTab('fangbuch')">Fangbuch</button>
+        <button class="subnav-btn" data-mtab="fang-neu" onclick="setMemberTab('fang-neu')">+ Fang eintragen</button>
+        <button class="subnav-btn" data-mtab="fischarten" onclick="setMemberTab('fischarten')">Fischarten</button>
+        <button class="subnav-btn" data-mtab="gewaesser" onclick="setMemberTab('gewaesser')">Gewässer</button>
+        <button class="subnav-btn" data-mtab="verein" onclick="setMemberTab('verein')">Verein</button>
+        <button class="subnav-btn" data-mtab="profil" onclick="setMemberTab('profil')">Meine Daten</button>
+        <button class="subnav-btn" data-mtab="statistik" onclick="setMemberTab('statistik')">Statistik</button>
+      </div>
+    </div>
+
+    <!-- Admin Subnav -->
+    <div class="subnav hidden" id="admin-subnav">
+      <div class="subnav-inner">
+        <button class="subnav-btn active" data-atab="members" onclick="setAdminTab('members')">Mitglieder verwalten</button>
+        <button class="subnav-btn" data-atab="stats" onclick="setAdminTab('stats')">Fangstatistik (Behörde)</button>
+        <button class="subnav-btn" data-atab="ann" onclick="setAdminTab('ann')">Ankündigungen</button>
+        <button class="subnav-btn" data-atab="events" onclick="setAdminTab('events')">Termine</button>
+        <button class="subnav-btn" data-atab="waters" onclick="setAdminTab('waters')">Gewässer verwalten</button>
+        <button class="subnav-btn" data-atab="fish" onclick="setAdminTab('fish')">Fischarten</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== 1. ÖFFENTLICH ==================== -->
+    <section id="area-public">
+      <div class="hero-public">
+        <svg width="116" height="116" viewBox="0 0 120 120" style="flex-shrink:0;">
+          <defs>
+            <path id="hero-top-arc" d="M 11 60 A 49 49 0 0 1 109 60" />
+            <path id="hero-bot-arc" d="M 11 60 A 49 49 0 0 0 109 60" />
+          </defs>
+          <circle cx="60" cy="60" r="57" fill="#0d3b66" stroke="#d4a359" stroke-width="3" />
+          <circle cx="60" cy="60" r="41" fill="none" stroke="#ffffff" stroke-width="1.5" />
+          <text font-size="10.2" font-weight="700" fill="#f2ede3" letter-spacing="1.1">
+            <textPath href="#hero-top-arc" startOffset="50%" text-anchor="middle" dominant-baseline="central">A.N.G.E.L.N. e.V.</textPath>
+          </text>
+          <text font-size="10.2" font-weight="700" fill="#d4a359" letter-spacing="2.4">
+            <textPath href="#hero-bot-arc" startOffset="50%" text-anchor="middle" dominant-baseline="central">ESSEN</textPath>
+          </text>
+          <text x="60" y="37" text-anchor="middle" font-size="8.6" fill="#f2ede3"><tspan fill="#d4a359" font-weight="700">A</tspan>ngeln</text>
+          <text x="60" y="46.5" text-anchor="middle" font-size="8.6" fill="#f2ede3"><tspan fill="#d4a359" font-weight="700">N</tspan>atur</text>
+          <text x="60" y="56" text-anchor="middle" font-size="8.6" fill="#f2ede3"><tspan fill="#d4a359" font-weight="700">G</tspan>esundheit</text>
+          <text x="60" y="65.5" text-anchor="middle" font-size="8.6" fill="#f2ede3"><tspan fill="#d4a359" font-weight="700">E</tspan>rleben</text>
+          <text x="60" y="75" text-anchor="middle" font-size="8.6" fill="#f2ede3"><tspan fill="#d4a359" font-weight="700">L</tspan>ernen</text>
+          <text x="60" y="84.5" text-anchor="middle" font-size="8.6" fill="#f2ede3"><tspan fill="#d4a359" font-weight="700">N</tspan>utzen</text>
+        </svg>
+        <div style="flex:1; min-width:250px;">
+          <span class="eyebrow">A.N.G.E.L.N. e.V. · Essen · seit 1999</span>
+          <h1 class="page-title">Herzlich willkommen bei einem der größten Angelvereine in Essen</h1>
+          <p class="page-sub" style="margin-bottom:1.1rem;">
+            Rund 800 Mitglieder, Mitglied im Landesfischereiverband Westfalen und Lippe e.V. — Jahres-Erlaubnisscheine für ca. 300 km Kanalstrecke, Lippe, Ems, Untere Ruhr und Rhein.
+          </p>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="setArea('member')">Zum Mitgliederbereich</button>
+            <button class="btn btn-outline" onclick="openContactModal()">Kontakt zum Vorstand</button>
+            <a class="btn btn-outline" href="tel:+49201670180">📞 0201 - 67 01 80</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hinweis Digitaler Fischereischein NRW -->
+      <div class="card" style="margin-bottom:1.25rem; border-color:rgba(212,163,89,0.45);">
+        <span class="eyebrow">Aktuelle Hinweise · NRW &amp; Ruhrverband</span>
+        <h2 class="serif" style="font-size:1.25rem; margin-bottom:0.4rem;">Digitaler Fischereischein ab 1. Juli 2026 &amp; Wasserstände</h2>
+        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:0.45rem;">
+          Mit der geplanten Änderung des Landesfischereigesetzes NRW werden Fischereischeine ab dem 1. Juli 2026 zusätzlich im Scheckkartenformat mit NFC-Chip sowie als elektronisches Zertifikat auf dem Smartphone eingeführt. Ministerin Silke Gorißen betonte die einfachere Beantragung und den Schutz vor Fälschungen.
+        </p>
+        <p style="color:var(--muted); font-size:0.86rem;">
+          Bei hohen Temperaturen und niedrigen Wasserständen an der Ruhr bitte besonders schonend angeln, Fische kurz an der Luft halten und Hinweise des Ruhrverbands beachten.
+        </p>
+        <div style="margin-top:0.55rem;">
+          <a class="btn btn-outline" style="padding:0.38rem 0.85rem; font-size:0.82rem;" href="https://www.ruhrverband.de/aktuelles/" target="_blank" rel="noopener">Zum Ruhrverband-Artikel ↗</a>
+        </div>
+      </div>
+
+      <!-- Live-Ankündigungen für alle sichtbar -->
+      <div class="section-head" style="margin-top:0.25rem;">
+        <div>
+          <span class="eyebrow">Aktuelles vom Vorstand</span>
+          <h2 class="section-title">Ankündigungen</h2>
+        </div>
+      </div>
+      <div class="grid" id="public-announcements-list" style="margin-bottom:1.5rem;"></div>
+
+      <div class="grid grid-2" style="margin-bottom:1.5rem;">
+        <button class="card card-hover" style="text-align:left;" onclick="openDocModal('satzung')">
+          <div style="font-weight:700;">Satzung des Vereins</div>
+          <div style="font-size:0.84rem; color:var(--muted);">Satzung ansehen &amp; drucken →</div>
+        </button>
+        <button class="card card-hover" style="text-align:left;" onclick="openDocModal('dsgvo')">
+          <div style="font-weight:700;">DSGVO-Information</div>
+          <div style="font-size:0.84rem; color:var(--muted);">Datenschutzgrundverordnung &amp; Original-PDF →</div>
+        </button>
+        <button class="card card-hover" style="text-align:left;" onclick="openDocModal('lehrgang')">
+          <div style="font-weight:700;">Frühjahrs- &amp; Herbstlehrgang 2027</div>
+          <div style="font-size:0.84rem; color:var(--muted);">Termine, Gebühren &amp; Kontakt →</div>
+        </button>
+        <button class="card card-hover" style="text-align:left;" onclick="setArea('member'); setMemberTab('statistik');">
+          <div style="font-weight:700;">Fangstatistik (digital &amp; PDF)</div>
+          <div style="font-size:0.84rem; color:var(--muted);">Kanäle, Ems, Lippe &amp; Untere Ruhr →</div>
+        </button>
+      </div>
+
+      <!-- Partner & Verbände -->
+      <div class="card">
+        <span class="eyebrow">Partner &amp; Verbände</span>
+        <div class="pill-row">
+          <a class="pill-btn" href="https://www.dafv.de/" target="_blank" rel="noopener">DAFV e.V. ↗</a>
+          <a class="pill-btn" href="https://www.fischereiverband-nrw.de/" target="_blank" rel="noopener">Fischereiverband NRW e.V. ↗</a>
+          <a class="pill-btn" href="https://www.lfv-westfalen.de/" target="_blank" rel="noopener">LFV Westfalen &amp; Lippe e.V. ↗</a>
+          <a class="pill-btn" href="https://www.wsv.de/" target="_blank" rel="noopener">WSV.de ↗</a>
+          <a class="pill-btn" href="https://www.foreca.de/" target="_blank" rel="noopener">Foreca Wetter ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. MITGLIEDERBEREICH ==================== -->
+    <section id="area-member" class="hidden">
+      <!-- Start -->
+      <div id="mtab-start">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Mitgliederbereich</span>
+            <h1 class="page-title">Dein Angeljahr 2026</h1>
+            <p class="page-sub">Überblick über Deine Fänge, Vereinsnews und Gewässer.</p>
+          </div>
+          <button class="btn btn-primary" onclick="setMemberTab('fang-neu')">+ Fang eintragen</button>
+        </div>
+        <div class="grid grid-3" style="margin-bottom:1.5rem;">
+          <div class="card"><div class="kpi-label">Fänge 2026</div><div class="kpi-value" id="start-kpi-count">0</div></div>
+          <div class="card"><div class="kpi-label">Gesamtgewicht</div><div class="kpi-value"><span id="start-kpi-weight">0,0</span> kg</div></div>
+          <div class="card"><div class="kpi-label">Längster Fisch</div><div class="kpi-value" id="start-kpi-max">—</div></div>
+        </div>
+        <div class="grid grid-2" style="margin-bottom:1.5rem;">
+          <div class="card">
+            <span class="eyebrow">Unterwegs &amp; Sicherheit</span>
+            <h2 class="section-title" style="margin-bottom:0.65rem;">Pegelstände &amp; Notfall</h2>
+            <div class="pill-row" style="margin-bottom:0.85rem;">
+              <a class="pill-btn" href="https://www.pegelonline.wsv.de/" target="_blank" rel="noopener">Pegelonline (Rhein/Kanäle) ↗</a>
+              <a class="pill-btn" href="https://www.ruhrverband.de/fluesse-seen/talsperren/talsperrenleitzentrale/" target="_blank" rel="noopener">Ruhrverband Pegel ↗</a>
+              <a class="pill-btn" href="https://www.foreca.de/" target="_blank" rel="noopener">Foreca Wetter ↗</a>
+            </div>
+            <div style="font-size:0.84rem; color:var(--muted); display:flex; gap:0.75rem; flex-wrap:wrap;">
+              <a href="tel:112" style="color:var(--danger); font-weight:600;">🚨 Notruf 112</a>
+              <a href="tel:+49201670180" style="color:var(--gold);">📞 Geschäftsstelle</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="eyebrow">Für Jungangler &amp; Profis</span>
+            <h2 class="section-title" style="margin-bottom:0.65rem;">Angel-Checkliste</h2>
+            <div id="angler-checklist" style="display:grid; gap:0.4rem; font-size:0.88rem;"></div>
+          </div>
+        </div>
+        <h2 class="section-title" style="margin-bottom:0.75rem;">Ankündigungen</h2>
+        <div class="grid" id="start-announcements-list" style="margin-bottom:1.5rem;"></div>
+        <h2 class="section-title" style="margin-bottom:0.75rem;">Unsere Gewässer</h2>
+        <div class="pill-row" id="start-water-pills"></div>
+      </div>
+
+      <!-- Fangbuch -->
+      <div id="mtab-fangbuch" class="hidden">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Fangbuch</span>
+            <h1 class="page-title">Deine Fänge</h1>
+          </div>
+          <button class="btn btn-primary" onclick="setMemberTab('fang-neu')">+ Fang eintragen</button>
+        </div>
+        <div class="pill-row" id="fb-year-pills" style="margin-bottom:1.25rem;"></div>
+        <div class="grid grid-3" style="margin-bottom:1.25rem;">
+          <div class="card"><div class="kpi-label">Anzahl</div><div class="kpi-value" id="fb-kpi-count">0</div></div>
+          <div class="card"><div class="kpi-label">Gewicht</div><div class="kpi-value"><span id="fb-kpi-weight">0,0</span> kg</div></div>
+          <div class="card"><div class="kpi-label">Rekordlänge</div><div class="kpi-value" id="fb-kpi-max">—</div></div>
+        </div>
+        <div id="fb-list-container"></div>
+      </div>
+
+      <!-- Fang eintragen -->
+      <div id="mtab-fang-neu" class="hidden">
+        <span class="eyebrow">Fangbuch</span>
+        <h1 class="page-title" style="margin-bottom:1.25rem;">Neuen Fang eintragen</h1>
+        <form class="card" onsubmit="saveCatch(event)">
+          <div class="grid grid-2">
+            <div class="field">
+              <label>Gewässer</label>
+              <select class="select" id="c-water" required>
+                <option>Dortmund-Ems-Kanal</option>
+                <option>Rhein-Herne-Kanal</option>
+                <option>Wesel-Datteln-Kanal</option>
+                <option>Datteln-Hamm-Kanal</option>
+                <option>Lippe</option>
+                <option>Ems</option>
+                <option>Untere Ruhr</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Fischart</label>
+              <input class="input" id="c-fish" required placeholder="z. B. Zander, Flussbarsch, Karpfen" />
+            </div>
+            <div class="field">
+              <label>Datum</label>
+              <input class="input" type="date" id="c-date" value="2026-12-18" required />
+            </div>
+            <div class="field">
+              <label>Anzahl</label>
+              <input class="input" type="number" id="c-count" min="1" value="1" required />
+            </div>
+            <div class="field">
+              <label>Gewicht (kg)</label>
+              <input class="input" type="number" step="0.01" min="0" id="c-weight" placeholder="z. B. 2.4" />
+            </div>
+            <div class="field">
+              <label>Länge (cm)</label>
+              <input class="input" type="number" min="0" id="c-length" placeholder="z. B. 62" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Methode / Köder</label>
+            <input class="input" id="c-method" placeholder="z. B. Gummifisch, Grundmontage, Feedern" />
+          </div>
+          <div class="field">
+            <label>Notiz</label>
+            <textarea class="textarea" id="c-note" placeholder="Optional: Stelle, Uhrzeit, Wetter..."></textarea>
+          </div>
+          <label style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem; font-size:0.9rem;">
+            <input type="checkbox" id="c-released" /> Fisch zurückgesetzt
+          </label>
+          <button type="submit" class="btn btn-primary">Fang speichern</button>
+        </form>
+      </div>
+
+      <!-- Fischarten -->
+      <div id="mtab-fischarten" class="hidden">
+        <span class="eyebrow">Bestimmen &amp; Schonen</span>
+        <h1 class="page-title">Fischarten</h1>
+        <p class="page-sub" style="margin-bottom:1rem;">Alle fangbaren, eingeschränkten und geschützten Arten unserer Gewässer.</p>
+        <input class="input" id="fish-search" placeholder="Fischart suchen..." oninput="renderFish()" style="margin-bottom:0.85rem;" />
+        <div class="pill-row" id="fish-cat-pills" style="margin-bottom:1.25rem;"></div>
+        <div class="grid grid-2" id="fish-grid"></div>
+      </div>
+
+      <!-- Gewässer -->
+      <div id="mtab-gewaesser" class="hidden">
+        <span class="eyebrow">Reviere</span>
+        <h1 class="page-title">Vereinsgewässer</h1>
+        <p class="page-sub" style="margin-bottom:1.25rem;">Kanalstrecke, Lippe, Ems und Untere Ruhr mit Erlaubnisschein, Regeln &amp; Verboten.</p>
+        <div class="card" style="margin-bottom:1.25rem; border-color:rgba(224,108,117,0.4);">
+          <span class="eyebrow" style="color:var(--danger);">Allgemeine Verbote &amp; Vorschriften (NRW / LFV Westfalen-Lippe)</span>
+          <ul style="padding-left:1.2rem; font-size:0.88rem; color:var(--muted); display:grid; gap:0.25rem;">
+            <li>Kein Angeln mit lebendem Köderfisch.</li>
+            <li>Naturschutzgebiete, Schleusen- und Anlegestellenbereiche sind zu beachten.</li>
+            <li>Uferwege nicht mit Fahrzeugen befahren; Müll stets mitnehmen.</li>
+            <li>Untermaßige sowie ganzjährig geschonte Arten sofort schonend zurücksetzen.</li>
+          </ul>
+        </div>
+        <div class="grid" id="waters-list"></div>
+      </div>
+
+      <!-- Verein -->
+      <div id="mtab-verein" class="hidden">
+        <span class="eyebrow">A.N.G.E.L.N. e.V.</span>
+        <h1 class="page-title">Unser Verein</h1>
+        <p class="page-sub" style="margin-bottom:1.25rem;">Gegründet 1999, rund 800 Mitglieder — einer der größten Angelvereine in Essen.</p>
+        <div class="grid grid-2" style="margin-bottom:1.25rem;">
+          <button class="card card-hover" style="text-align:left;" onclick="openDocModal('satzung')">
+            <strong>Dokumente &amp; Anträge</strong>
+            <div style="font-size:0.84rem; color:var(--muted);">Satzung, DSGVO &amp; Lehrgänge</div>
+          </button>
+          <button class="card card-hover" style="text-align:left;" onclick="setMemberTab('start')">
+            <strong>Ankündigungen</strong>
+            <div style="font-size:0.84rem; color:var(--muted);">Neuigkeiten des Vorstands</div>
+          </button>
+        </div>
+        <div class="card" style="margin-bottom:1.25rem;">
+          <h2 class="serif" style="font-size:1.3rem; margin-bottom:0.5rem;">Über uns</h2>
+          <p style="color:var(--muted); font-size:0.9rem;">
+            A.N.G.E.L.N. e.V. wurde am 10.02.1999 gegründet und am 12.05.1999 unter der Vereinsregister-Nr. 4033 beim Amtsgericht Essen eingetragen. Der Verein ist Mitglied im Landesfischereiverband Westfalen und Lippe e.V.
+          </p>
+        </div>
+        <div class="card" style="margin-bottom:1.25rem;">
+          <h2 class="serif" style="font-size:1.3rem; margin-bottom:0.5rem;">Termine 2027</h2>
+          <div id="verein-events-list"></div>
+        </div>
+        <div class="hero-cream" style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;">
+          <div>
+            <h2 class="serif" style="font-size:1.35rem;">Kontakt zum Vorstand</h2>
+            <p style="font-size:0.9rem; opacity:0.85;">Altstr. 53 · 45359 Essen · 0201 - 67 01 80</p>
+          </div>
+          <button class="btn" style="background:#0c1618; color:#f2ede3;" onclick="openContactModal()">Nachricht schreiben</button>
+        </div>
+      </div>
+
+      <!-- Statistik -->
+      <div id="mtab-statistik" class="hidden">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Fangstatistik</span>
+            <h1 class="page-title">Jahresstatistik</h1>
+            <p class="page-sub">Deine Fänge des Jahres, aufgeschlüsselt nach Fischart und Gewässer.</p>
+          </div>
+          <button class="btn btn-primary no-print" onclick="window.print()">🖨 Drucken / PDF</button>
+        </div>
+        <div class="pill-row no-print" id="stat-year-pills" style="margin-bottom:1.25rem;"></div>
+        <div class="card" id="stat-report-card"></div>
+      </div>
+
+      <!-- Meine Daten (nur ändern, nicht löschen) -->
+      <div id="mtab-profil" class="hidden">
+        <span class="eyebrow">Mitgliederbereich</span>
+        <h1 class="page-title">Meine Daten</h1>
+        <p class="page-sub" style="margin-bottom:1.25rem;">Hier kannst Du Deine Kontaktdaten jederzeit aktualisieren. Ein Löschen des Mitgliedskontos ist nur über den Vorstand möglich.</p>
+        <form class="card" id="form-my-profile" onsubmit="saveMyProfile(event)">
+          <div class="grid grid-2">
+            <div class="field"><label>Mitglieds-Nr. (nicht änderbar)</label><input class="input" id="mp-nr" disabled style="opacity:0.65;" /></div>
+            <div class="field"><label>Status (nicht änderbar)</label><input class="input" id="mp-status" disabled style="opacity:0.65;" /></div>
+            <div class="field"><label>Vor- &amp; Nachname</label><input class="input" id="mp-name" required /></div>
+            <div class="field"><label>Geburtsdatum</label><input class="input" type="date" id="mp-birth" /></div>
+            <div class="field"><label>Anschrift</label><input class="input" id="mp-address" /></div>
+            <div class="field"><label>E-Mail</label><input class="input" type="email" id="mp-email" /></div>
+            <div class="field"><label>Telefon</label><input class="input" id="mp-phone" /></div>
+            <div class="field"><label>Datum Fischereiprüfung</label><input class="input" type="date" id="mp-exam" /></div>
+          </div>
+          <div class="field"><label>IBAN</label><input class="input" id="mp-iban" /></div>
+          <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.85rem; font-size:0.88rem; color:var(--muted);">
+            <input type="checkbox" id="mp-disabled" disabled /> Behindertenausweis hinterlegt (Ermäßigung bei Gewässerkarten – Änderung nur durch Vorstand)
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; margin-top:0.5rem;">
+            <button type="submit" class="btn btn-primary">Änderungen speichern</button>
+            <span style="font-size:0.8rem; color:var(--muted);">Löschen nicht möglich – bei Austritt bitte an den Vorstand wenden.</span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== 3. VORSTAND / ADMIN ==================== -->
+    <section id="area-admin" class="hidden">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Verwaltung · Vorstand &amp; Admin</span>
+          <h1 class="page-title">Vereinsverwaltung</h1>
+          <p class="page-sub">Aktueller Mitgliederstand, Behörden-Fangstatistik, Ankündigungen, Termine, Gewässer &amp; Fischarten.</p>
+        </div>
+      </div>
+
+      <!-- Live-KPIs Mitgliederstand -->
+      <div class="grid grid-4" style="margin-bottom:1.5rem;">
+        <div class="card"><div class="kpi-label">Mitglieder gesamt</div><div class="kpi-value" id="adm-kpi-total">0</div></div>
+        <div class="card"><div class="kpi-label">Aktive Mitglieder</div><div class="kpi-value" id="adm-kpi-active">0</div></div>
+        <div class="card"><div class="kpi-label">Jugendgruppe</div><div class="kpi-value" id="adm-kpi-youth">0</div></div>
+        <div class="card"><div class="kpi-label">DSGVO-Status</div><div class="kpi-value" id="adm-kpi-dsgvo">0 / 0</div></div>
+      </div>
+
+      <!-- Admin Tab: Mitglieder verwalten -->
+      <div id="atab-members">
+        <div class="grid grid-2" style="align-items:start;">
+          <form class="card" id="form-member" onsubmit="saveMember(event)">
+            <input type="hidden" id="m-id" />
+            <h2 class="serif" id="member-form-title" style="font-size:1.25rem; margin-bottom:0.85rem;">Neues Mitglied anlegen</h2>
+            <div class="grid grid-2">
+              <div class="field"><label>Mitglieds-Nr.</label><input class="input" id="m-nr" required placeholder="z. B. 1004" /></div>
+              <div class="field">
+                <label>Status / Beitragsart</label>
+                <select class="select" id="m-status">
+                  <option>Aktiv (Erwachsener)</option>
+                  <option>Jugendgruppe</option>
+                  <option>Passiv</option>
+                  <option>Ehrenmitglied</option>
+                  <option>Vorstand / Admin</option>
+                </select>
+              </div>
+              <div class="field"><label>Vor- &amp; Nachname</label><input class="input" id="m-name" required /></div>
+              <div class="field"><label>Geburtsdatum</label><input class="input" type="date" id="m-birth" /></div>
+              <div class="field"><label>Anschrift</label><input class="input" id="m-address" /></div>
+              <div class="field"><label>E-Mail</label><input class="input" type="email" id="m-email" /></div>
+              <div class="field"><label>Telefon</label><input class="input" id="m-phone" /></div>
+              <div class="field"><label>Fischereiprüfung</label><input class="input" type="date" id="m-exam" /></div>
+              <div class="field"><label>Eintrittsdatum</label><input class="input" type="date" id="m-join" /></div>
+              <div class="field"><label>Austrittsdatum</label><input class="input" type="date" id="m-leave" /></div>
+            </div>
+            <div class="field"><label>IBAN</label><input class="input" id="m-iban" placeholder="DE..." /></div>
+            <div class="field"><label>Notizen</label><textarea class="textarea" id="m-note" placeholder="Interne Notizen..."></textarea></div>
+            <label style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.55rem; font-size:0.88rem;">
+              <input type="checkbox" id="m-dsgvo" checked /> DSGVO-Einwilligung liegt vor
+            </label>
+            <label style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem; font-size:0.88rem;">
+              <input type="checkbox" id="m-disabled" /> Behindertenausweis vorhanden (Ermäßigung für Gewässerkarten)
+            </label>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary" id="member-save-btn">Mitglied speichern</button>
+              <button type="button" class="btn btn-outline hidden" id="member-cancel-btn" onclick="resetMemberForm()">Abbrechen</button>
+            </div>
+          </form>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem; flex-wrap:wrap;">
+              <h2 class="serif" style="font-size:1.25rem;">Mitgliederliste</h2>
+              <span class="badge badge-gold" id="admin-member-count">0 Mitglieder</span>
+            </div>
+            <input class="input" id="admin-member-search" placeholder="Name, Nr. oder E-Mail suchen..." oninput="renderAdminMembers()" style="margin-bottom:0.65rem;" />
+            <div class="pill-row" id="admin-member-filter-pills" style="margin-bottom:0.85rem;"></div>
+            <div id="admin-members-list" style="display:grid; gap:0.65rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Tab: Fangstatistik (Behörde) -->
+      <div id="atab-stats" class="hidden">
+        <div class="section-head no-print">
+          <div class="pill-row" id="admin-stat-year-pills"></div>
+          <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+            <select class="select" id="admin-stat-water" onchange="renderAdminStats()" style="width:auto;">
+              <option value="ALL">Alle Vereinsgewässer</option>
+              <option>Dortmund-Ems-Kanal</option>
+              <option>Rhein-Herne-Kanal</option>
+              <option>Wesel-Datteln-Kanal</option>
+              <option>Datteln-Hamm-Kanal</option>
+              <option>Lippe</option>
+              <option>Ems</option>
+              <option>Untere Ruhr</option>
+            </select>
+            <button class="btn btn-outline" onclick="exportAdminStatsCsv()">CSV-Export</button>
+            <button class="btn btn-primary" onclick="printAuthorityReport()">🖨 Behörden-PDF</button>
+          </div>
+        </div>
+        <div class="grid grid-4 no-print" style="margin-bottom:1.25rem;">
+          <div class="card"><div class="kpi-label">Meldungen</div><div class="kpi-value" id="adm-stat-entries">0</div></div>
+          <div class="card"><div class="kpi-label">Gesamtmenge</div><div class="kpi-value" id="adm-stat-count">0</div></div>
+          <div class="card"><div class="kpi-label">Gesamtgewicht</div><div class="kpi-value"><span id="adm-stat-weight">0,0</span> kg</div></div>
+          <div class="card"><div class="kpi-label">Zurückgesetzt</div><div class="kpi-value" id="adm-stat-released">0</div></div>
+        </div>
+        <div class="card" id="admin-stat-report-card"></div>
+      </div>
+
+      <!-- Admin Tab: Ankündigungen -->
+      <div id="atab-ann" class="hidden">
+        <div class="grid grid-2" style="align-items:start;">
+          <form class="card" onsubmit="addAnnouncement(event)">
+            <h2 class="serif" style="font-size:1.25rem; margin-bottom:0.85rem;">Neue Ankündigung</h2>
+            <div class="field"><label>Titel</label><input class="input" id="a-title" required /></div>
+            <div class="grid grid-2">
+              <div class="field">
+                <label>Kategorie</label>
+                <select class="select" id="a-cat">
+                  <option>Vorstand</option>
+                  <option>Gewässer</option>
+                  <option>Jugend</option>
+                  <option>Lehrgang</option>
+                </select>
+              </div>
+              <div class="field"><label>Datum</label><input class="input" id="a-date" value="18.12.2026" required /></div>
+            </div>
+            <div class="field"><label>Text</label><textarea class="textarea" id="a-text" required></textarea></div>
+            <label style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem; font-size:0.88rem;">
+              <input type="checkbox" id="a-pin" /> Oben anpinnen
+            </label>
+            <button type="submit" class="btn btn-primary">Veröffentlichen</button>
+          </form>
+          <div class="card">
+            <h2 class="serif" style="font-size:1.25rem; margin-bottom:0.85rem;">Veröffentlichte Ankündigungen</h2>
+            <div id="admin-ann-list" style="display:grid; gap:0.6rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Tab: Termine -->
+      <div id="atab-events" class="hidden">
+        <div class="grid grid-2" style="align-items:start;">
+          <form class="card" onsubmit="addEvent(event)">
+            <h2 class="serif" style="font-size:1.25rem; margin-bottom:0.85rem;">Neuer Termin</h2>
+            <div class="field"><label>Datum</label><input class="input" id="e-date" required placeholder="z. B. 15.04.2027" /></div>
+            <div class="field"><label>Titel</label><input class="input" id="e-title" required /></div>
+            <div class="field"><label>Beschreibung</label><input class="input" id="e-desc" /></div>
+            <button type="submit" class="btn btn-primary">Termin speichern</button>
+          </form>
+          <div class="card">
+            <h2 class="serif" style="font-size:1.25rem; margin-bottom:0.85rem;">Alle Termine</h2>
+            <div id="admin-events-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Tab: Gewässer verwalten -->
+      <div id="atab-waters" class="hidden">
+        <div class="grid grid-2" style="align-items:start;">
+          <form class="card" id="form-water" onsubmit="saveWater(event)">
+            <input type="hidden" id="w-id" />
+            <h2 class="serif" id="water-form-title" style="font-size:1.25rem; margin-bottom:0.85rem;">Neues Gewässer</h2>
+            <div class="grid grid-2">
+              <div class="field"><label>Name</label><input class="input" id="w-name" required /></div>
+              <div class="field">
+                <label>Typ</label>
+                <select class="select" id="w-type">
+                  <option>Kanal</option>
+                  <option>Fluss</option>
+                  <option>See</option>
+                </select>
+              </div>
+            </div>
+            <div class="field"><label>Beschreibung</label><textarea class="textarea" id="w-desc"></textarea></div>
+            <div class="field"><label>Erlaubnisschein</label><input class="input" id="w-permit" /></div>
+            <div class="field"><label>Regeln</label><input class="input" id="w-rules" /></div>
+            <div class="field"><label>Erlaubte Hauptfischarten</label><input class="input" id="w-species" /></div>
+            <div class="field"><label>Wichtige Verbote</label><input class="input" id="w-bans" /></div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary" id="water-save-btn">Gewässer hinzufügen</button>
+              <button type="button" class="btn btn-outline hidden" id="water-cancel-btn" onclick="resetWaterForm()">Abbrechen</button>
+            </div>
+          </form>
+          <div class="card">
+            <h2 class="serif" style="font-size:1.25rem; margin-bottom:0.85rem;">Vereinsgewässer</h2>
+            <div id="admin-waters-list" style="display:grid; gap:0.6rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Tab: Fischarten -->
+      <div id="atab-fish" class="hidden">
+        <div class="grid grid-2" style="align-items:start;">
+          <form class="card" onsubmit="addFish(event)">
+            <h2 class="serif" style="font-size:1.25rem; margin-bottom:0.85rem;">Neue Fischart</h2>
+            <div class="grid grid-2">
+              <div class="field"><label>Name</label><input class="input" id="f-name" required /></div>
+              <div class="field"><label>Lateinischer Artname</label><input class="input" id="f-latin" /></div>
+              <div class="field">
+                <label>Kategorie</label>
+                <select class="select" id="f-cat">
+                  <option>Raubfisch</option>
+                  <option>Friedfisch</option>
+                  <option>Weißfisch</option>
+                  <option>Salmonide</option>
+                  <option>Wanderfisch</option>
+                  <option>Meeresfisch</option>
+                  <option>Grundfisch</option>
+                  <option>Krebs</option>
+                  <option>Neozoon</option>
+                </select>
+              </div>
+              <div class="field"><label>Mindestmaß</label><input class="input" id="f-size" placeholder="z. B. 40 cm" /></div>
+              <div class="field"><label>Typische Größe</label><input class="input" id="f-avg-size" placeholder="z. B. 45–85 cm" /></div>
+              <div class="field"><label>Schonzeit</label><input class="input" id="f-closed" placeholder="z. B. 01.04.–31.05." /></div>
+            </div>
+            <div class="field"><label>Tipp / Hinweis</label><input class="input" id="f-tip" /></div>
+            <label style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem; font-size:0.88rem;">
+              <input type="checkbox" id="f-protected" /> Geschützt / Verboten
+            </label>
+            <button type="submit" class="btn btn-primary">Fischart speichern</button>
+          </form>
+          <div class="card">
+            <h2 class="serif" style="font-size:1.25rem; margin-bottom:0.85rem;">Fischarten</h2>
+            <div id="admin-fish-list" style="display:grid; gap:0.6rem; max-height:600px; overflow-y:auto;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modals -->
+  <div class="modal-backdrop hidden" id="contact-modal" onclick="if(event.target===this) closeContactModal()">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h2 class="serif">Kontakt zum Vorstand</h2>
+        <button class="btn-icon" onclick="closeContactModal()">✕</button>
+      </div>
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:1rem;">
+        A.N.G.E.L.N. e.V. · Altstr. 53 · 45359 Essen · <a href="tel:+49201670180" style="color:var(--gold);">0201 - 67 01 80</a> · <a href="mailto:info@angeln-ev-essen.de" style="color:var(--gold);">info@angeln-ev-essen.de</a> · <a href="mailto:a.n.g.e.l.n.ev@gmx.de" style="color:var(--gold);">a.n.g.e.l.n.ev@gmx.de</a>
+      </p>
+      <form onsubmit="event.preventDefault(); closeContactModal(); showToast('Nachricht gesendet!');">
+        <div class="field"><label>Name</label><input class="input" required /></div>
+        <div class="field"><label>E-Mail</label><input class="input" type="email" required /></div>
+        <div class="field"><label>Nachricht</label><textarea class="textarea" required></textarea></div>
+        <button type="submit" class="btn btn-primary">Absenden</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="login-modal" onclick="if(event.target===this) closeLoginModal()">
+    <div class="modal-box" style="max-width:440px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h2 class="serif" id="login-modal-title">Geschützter Zugang</h2>
+        <button class="btn-icon" onclick="closeLoginModal()">✕</button>
+      </div>
+      <p style="font-size:0.84rem; color:var(--muted); margin-bottom:0.85rem;" id="login-modal-desc">
+        Bitte melde Dich mit Deinen Zugangsdaten an. Deine Daten werden gemäß DSGVO vertraulich behandelt.
+      </p>
+      <form onsubmit="submitLogin(event)">
+        <div class="field"><label>Mitglieds-Nr. oder E-Mail</label><input class="input" id="login-user" required placeholder="z. B. 1002 oder info@angeln-ev-essen.de" /></div>
+        <div class="field"><label>Passwort</label><input class="input" type="password" id="login-pass" required placeholder="Passwort eingeben" /></div>
+        <div id="login-error" class="hidden" style="color:var(--danger); font-size:0.82rem; margin-bottom:0.75rem;"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Sicher anmelden</button>
+      </form>
+      <div style="margin-top:0.9rem; padding-top:0.75rem; border-top:1px solid var(--border); font-size:0.78rem; color:var(--muted);">
+        <strong>Demo-Zugänge zum Testen:</strong><br>
+        Mitglied: <code>1002</code> / Passwort: <code>mitglied2026</code><br>
+        Vorstand/Admin: <code>admin</code> / Passwort: <code>vorstand2026</code>
+      </div>
+      <div style="margin-top:0.6rem; font-size:0.75rem; color:var(--muted);">
+        🔒 Datenschutz gemäß Art. 6 Abs. 1 lit. b DSGVO · <a href="javascript:void(0)" onclick="closeLoginModal(); openDocModal('dsgvo');" style="color:var(--gold);">DSGVO-Info ansehen</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin -> Mitglied Direktnachricht Modal -->
+  <div class="modal-backdrop hidden" id="member-msg-modal" onclick="if(event.target===this) closeMemberMsgModal()">
+    <div class="modal-box" style="max-width:480px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h2 class="serif" id="member-msg-title">Nachricht an Mitglied</h2>
+        <button class="btn-icon" onclick="closeMemberMsgModal()">✕</button>
+      </div>
+      <form onsubmit="sendMemberMessage(event)">
+        <input type="hidden" id="msg-member-id" />
+        <div class="field"><label>Betreff</label><input class="input" id="msg-subject" required placeholder="z. B. Willkommen im Mitgliederbereich" /></div>
+        <div class="field"><label>Nachricht</label><textarea class="textarea" id="msg-body" required placeholder="Deine Nachricht vom Vorstand..."></textarea></div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button type="submit" class="btn btn-primary">Im System senden</button>
+          <a class="btn btn-outline" id="msg-mailto-link" href="#">Per E-Mail öffnen ↗</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script>
+    const STORE_KEY = 'angeln_ev_essen_v2';
+    const YEARS = [2026, 2025, 2024, 2023, 2022];
+    const FISH_CATS = ['Alle', 'Fangbar (Erlaubt)', 'Verboten / Geschont', 'Raubfisch', 'Friedfisch', 'Weißfisch', 'Salmonide', 'Wanderfisch', 'Meeresfisch', 'Grundfisch', 'Krebs', 'Neozoon'];
+
+    const DEFAULT_DATA = {
+      announcements: [
+        { id: 'a1', title: 'Saisonstart & Erlaubnisscheine 2027', cat: 'Vorstand', date: '18.12.2026', pinned: true, text: 'Die neuen Jahresscheine (01.01.–31.12.) können ab sofort über die Geschäftsstelle beantragt werden.' }
+      ],
+      events: [
+        { id: 'e1', date: '11.01.2027', title: 'Anmeldung Frühjahrslehrgang', desc: '19–21 Uhr · Lise-Meitner-Gymnasium' },
+        { id: 'e2', date: '14.01.2027', title: 'Anmeldung Frühjahrslehrgang', desc: '19–21 Uhr · Lise-Meitner-Gymnasium' },
+        { id: 'e3', date: '27.02.2027', title: 'Aktion Saubere Ruhr-Ufer (ASR)', desc: 'Gemeinsame Uferreinigung' },
+        { id: 'e4', date: '22.05.2027', title: 'Gemeinschaftsangeln an der Ruhr', desc: 'Tagangeln' },
+        { id: 'e5', date: '12.06.2027', title: 'Jahreshauptversammlung 2027', desc: 'Mit Grillen am DLRG-Haus Oberhausen' },
+        { id: 'e6', date: '12.–13.06.2027', title: 'NRW angelt', desc: 'Landesweiter Aktionstag' },
+        { id: 'e7', date: '19.06.2027', title: 'Gemeinschaftsangeln Rhein-Ruhr-Hafen', desc: 'Mülheim an der Ruhr' },
+        { id: 'e8', date: '03.–04.07.2027', title: 'Nachtangeln am Kanal', desc: 'Gemeinschaftsangeln' },
+        { id: 'e9', date: '06.09.2027', title: 'Anmeldung Herbstlehrgang', desc: '19–21 Uhr · Lise-Meitner-Gymnasium' },
+        { id: 'e10', date: '19.09.2027', title: 'Anmeldung Herbstlehrgang', desc: '19–21 Uhr · Lise-Meitner-Gymnasium' },
+        { id: 'e11', date: '25.09.2027', title: 'Catch & Clean Day', desc: 'Müll sammeln am Wasser' },
+        { id: 'e12', date: '09.10.2027', title: 'Gemeinschaftsangeln an der Ruhr', desc: 'Tagangeln' }
+      ],
+      waters: [
+        { id: 'w1', name: 'Dortmund-Ems-Kanal', type: 'Kanal', desc: 'Der DEK durchquert das nördliche Ruhrgebiet. Breite, gut zugängliche Uferwege, viele Spundwände und Steinpackungen.', permit: 'Kanalschein inkl. Lippe und 8 Seen – 30,00 €', rules: 'Erlaubnisschein gilt vom 1.1. bis 31.12. Keine Tagesscheine. Bootsangeln nur mit Erlaubnis.', species: 'Zander, Flussbarsch, Aal, Brassen, Rotauge, Karpfen, Grundel', bans: 'Kein lebender Köderfisch, Schleusenbereiche meiden.' },
+        { id: 'w2', name: 'Rhein-Herne-Kanal', type: 'Kanal', desc: 'Der meistbefahrene Kanal des Reviers. Gute Stellen an Spundwänden, Einläufen und Brückenpfeilern.', permit: 'Kanalschein inkl. Lippe und 8 Seen – 30,00 €', rules: 'Abstand zu Schleusen und Anlegestellen einhalten.', species: 'Zander, Barsch, Aal, Brassen, Rotauge', bans: 'Anlegestellen und Schleusen nicht beangeln.' },
+        { id: 'w3', name: 'Wesel-Datteln-Kanal', type: 'Kanal', desc: 'Westlicher Kanal mit ruhigen Abschnitten und guten Zander- und Karpfenbeständen.', permit: 'Kanalschein inkl. Lippe und 8 Seen – 30,00 €', rules: 'Uferwege nicht mit Fahrzeugen befahren.', species: 'Zander, Karpfen, Barsch, Brassen, Aal', bans: 'Fahrverbot auf Uferwegen.' },
+        { id: 'w4', name: 'Datteln-Hamm-Kanal', type: 'Kanal', desc: 'Östlicher Kanalabschnitt mit vielen Hafenbecken und warmen Einleitungen.', permit: 'Kanalschein inkl. Lippe und 8 Seen – 30,00 €', rules: 'Hafenbereiche nur außerhalb der Betriebszeiten befischen.', species: 'Zander, Barsch, Karpfen, Weißfisch', bans: 'Betriebszeiten der Häfen beachten.' },
+        { id: 'w5', name: 'Lippe', type: 'Fluss', desc: 'Kleiner Fluss mit kurvigen Abschnitten, Unterständen und guten Beständen an Döbel, Barsch und Hecht.', permit: 'Im Kanalschein enthalten', rules: 'Nicht in Naturschutzgebieten angeln; Ufer schonen.', species: 'Döbel, Barsch, Hecht, Barbe, Brassen', bans: 'Naturschutzgebiete sind tabu.' },
+        { id: 'w6', name: 'Ems', type: 'Fluss', desc: 'Ruhig fließender Fluss mit breiten Ufern, ideal für Ansitz auf Brassen und Karpfen.', permit: 'Ems-Schein – 30,00 €', rules: 'Eigener Erlaubnisschein erforderlich.', species: 'Brassen, Karpfen, Hecht, Aal, Schleie', bans: 'Nur mit gültigem Ems-Schein.' },
+        { id: 'w7', name: 'Untere Ruhr', type: 'Fluss', desc: 'Von Kettwig Stauwehr über Mülheimer Gebiet bis zur Berliner Brücke in Duisburg. Abwechslungsreiche Strömung, Kiesbänke und Buhnen.', permit: 'Ruhr-Erlaubnisschein (Jahresschein)', rules: 'Besondere Streckengrenzen beachten.', species: 'Barsch, Zander, Hecht, Döbel, Barbe, Rotauge', bans: 'Schonbezirke und Wehrabstände einhalten.' }
+      ],
+      fish: [
+        { id: 'f1', name: 'Aal', latin: 'Anguilla anguilla', cat: 'Raubfisch', size: '45 cm', avgSize: '45–100 cm', closed: '', tip: 'Grundmontage mit Tauwurm in der Dämmerung.', isProtected: false },
+        { id: 'f2', name: 'Aland', latin: 'Leuciscus idus', cat: 'Weißfisch', size: '', avgSize: '30–50 cm', closed: '', tip: 'Grundangel mit Mais.', isProtected: false },
+        { id: 'f3', name: 'Bachforelle', latin: 'Salmo trutta fario', cat: 'Salmonide', size: '25 cm', avgSize: '25–50 cm', closed: '01.10.–15.03.', tip: 'Fliege und kleine Spinner.', isProtected: false },
+        { id: 'f4', name: 'Bachschmerle', latin: 'Barbatula barbatula', cat: 'Grundfisch', size: '', avgSize: '8–14 cm', closed: '', tip: 'Bitte zurücksetzen.', isProtected: true },
+        { id: 'f5', name: 'Barbe', latin: 'Barbus barbus', cat: 'Weißfisch', size: '40 cm', avgSize: '40–75 cm', closed: '01.05.–30.06.', tip: 'Grundmontage mit Käse.', isProtected: false },
+        { id: 'f6', name: 'Bitterling', latin: 'Rhodeus amarus', cat: 'Weißfisch', size: '', avgSize: '5–9 cm', closed: '', tip: 'Geschützt – bitte zurücksetzen!', isProtected: true },
+        { id: 'f7', name: 'Brassen (Blei)', latin: 'Abramis brama', cat: 'Weißfisch', size: '', avgSize: '30–55 cm', closed: '', tip: 'Feedern mit Maden und Futterkorb.', isProtected: false },
+        { id: 'f8', name: 'Döbel (Aitel)', latin: 'Squalius cephalus', cat: 'Weißfisch', size: '', avgSize: '30–55 cm', closed: '', tip: 'Käse oder Kirsche an der Oberfläche.', isProtected: false },
+        { id: 'f9', name: 'Edelkrebs', latin: 'Astacus astacus', cat: 'Krebs', size: '12 cm', avgSize: '12–18 cm', closed: '01.10.–31.07.', tip: 'Geschützt – bitte zurücksetzen!', isProtected: true },
+        { id: 'f10', name: 'Flussbarsch', latin: 'Perca fluviatilis', cat: 'Raubfisch', size: '20 cm', avgSize: '20–40 cm', closed: '', tip: 'Kleine Spinner und Twister.', isProtected: false },
+        { id: 'f11', name: 'Giebel', latin: 'Carassius gibelio', cat: 'Neozoon', size: '', avgSize: '15–35 cm', closed: '', tip: 'Posenmontage mit Mais.', isProtected: false },
+        { id: 'f12', name: 'Groppe', latin: 'Cottus gobio', cat: 'Grundfisch', size: '', avgSize: '10–15 cm', closed: '', tip: 'Geschützt – bitte zurücksetzen!', isProtected: true },
+        { id: 'f13', name: 'Gründling', latin: 'Gobio gobio', cat: 'Grundfisch', size: '', avgSize: '10–16 cm', closed: '', tip: 'Feine Grundmontage.', isProtected: false },
+        { id: 'f14', name: 'Güster', latin: 'Blicca bjoerkna', cat: 'Weißfisch', size: '', avgSize: '15–30 cm', closed: '', tip: 'Feine Posenmontage.', isProtected: false },
+        // Raubfische
+        { id: 'f15', name: 'Hecht', latin: 'Esox lucius', cat: 'Raubfisch', size: '45 cm', avgSize: '50–120 cm', closed: '15.02.–30.04.', tip: 'Wobbler, Blinker, Gummifisch oder Köderfisch.', isProtected: false },
+        { id: 'f16', name: 'Zander', latin: 'Sander lucioperca', cat: 'Raubfisch', size: '40 cm', avgSize: '45–85 cm', closed: '01.04.–31.05.', tip: 'Gummifisch an der Spundwand oder Steinpackung.', isProtected: false },
+        { id: 'f17', name: 'Europäischer Wels (Waller)', latin: 'Silurus glanis', cat: 'Raubfisch', size: '', avgSize: '80–200 cm', closed: '', tip: 'Kräftiges Gerät; Tauwurmbündel oder Köderfisch.', isProtected: false },
+        { id: 'f18', name: 'Rapfen', latin: 'Aspius aspius', cat: 'Raubfisch', size: '40 cm', avgSize: '45–80 cm', closed: '01.04.–31.05.', tip: 'Schnell geführte Oberflächenköder in der Strömung.', isProtected: false },
+        { id: 'f19', name: 'Quappe (Rutte)', latin: 'Lota lota', cat: 'Raubfisch', size: '30 cm', avgSize: '30–60 cm', closed: '15.12.–28.02.', tip: 'Winterfisch – Grundmontage mit Wurm oder Fischfetzen.', isProtected: false },
+        // Salmoniden
+        { id: 'f20', name: 'Regenbogenforelle', latin: 'Oncorhynchus mykiss', cat: 'Salmonide', size: '25 cm', avgSize: '25–50 cm', closed: '', tip: 'Eingebürgerte Art; Spinner, Blinker oder Pose.', isProtected: false },
+        { id: 'f21', name: 'Meerforelle', latin: 'Salmo trutta trutta', cat: 'Salmonide', size: '40 cm', avgSize: '45–80 cm', closed: '20.10.–15.03.', tip: 'Wandernde Form; in NRW ganzjährig geschont/reguliert.', isProtected: true },
+        { id: 'f22', name: 'Seeforelle', latin: 'Salmo trutta lacustris', cat: 'Salmonide', size: '50 cm', avgSize: '50–90 cm', closed: '20.10.–15.03.', tip: 'Geschützt bzw. strenge Schonregeln beachten.', isProtected: true },
+        { id: 'f23', name: 'Bachsaibling', latin: 'Salvelinus fontinalis', cat: 'Salmonide', size: '', avgSize: '25–45 cm', closed: '', tip: 'Eingebürgert; kleine Spinner oder Fliege.', isProtected: false },
+        { id: 'f24', name: 'Seesaibling', latin: 'Salvelinus alpinus', cat: 'Salmonide', size: '30 cm', avgSize: '30–60 cm', closed: '20.10.–15.03.', tip: 'Kühles Tiefenwasser.', isProtected: false },
+        { id: 'f25', name: 'Äsche', latin: 'Thymallus thymallus', cat: 'Salmonide', size: '30 cm', avgSize: '30–50 cm', closed: '01.03.–30.04.', tip: 'Streng geschützt in vielen NRW-Abschnitten.', isProtected: true },
+        { id: 'f26', name: 'Stint', latin: 'Osmerus eperlanus', cat: 'Salmonide', size: '', avgSize: '12–25 cm', closed: '', tip: 'Schwarmfisch der Küstengewässer & Unterläufe.', isProtected: false },
+        { id: 'f27', name: 'Renke (Maräne)', latin: 'Coregonus spp.', cat: 'Salmonide', size: '30 cm', avgSize: '30–55 cm', closed: '01.11.–31.12.', tip: 'Hegene in tiefen Seen & Talsperren.', isProtected: false },
+        // Friedfische
+        { id: 'f28', name: 'Karpfen', latin: 'Cyprinus carpio', cat: 'Friedfisch', size: '35 cm', avgSize: '40–90 cm', closed: '', tip: 'Grundmontage mit Boilie, Mais oder Tigernuss.', isProtected: false },
+        { id: 'f29', name: 'Schleie', latin: 'Tinca tinca', cat: 'Friedfisch', size: '25 cm', avgSize: '25–50 cm', closed: '', tip: 'Posenmontage nahe Krautkanten mit Wurm/Mais.', isProtected: false },
+        { id: 'f30', name: 'Rotauge (Plötze)', latin: 'Rutilus rutilus', cat: 'Friedfisch', size: '', avgSize: '15–35 cm', closed: '', tip: 'Feine Pose oder Feeder mit Made und Brot.', isProtected: false },
+        { id: 'f31', name: 'Rotfeder', latin: 'Scardinius erythrophthalmus', cat: 'Friedfisch', size: '', avgSize: '15–35 cm', closed: '', tip: 'Flachwasser & Kraut; Brotflocke oder Made.', isProtected: false },
+        { id: 'f32', name: 'Karausche', latin: 'Carassius carassius', cat: 'Friedfisch', size: '', avgSize: '15–35 cm', closed: '', tip: 'Bitte schonend behandeln – lokal selten!', isProtected: false },
+        { id: 'f33', name: 'Laube (Ukelei)', latin: 'Alburnus alburnus', cat: 'Friedfisch', size: '', avgSize: '10–18 cm', closed: '', tip: 'Oberflächennaher Schwarmfisch.', isProtected: false },
+        // Wanderfische
+        { id: 'f34', name: 'Atlantischer Lachs', latin: 'Salmo salar', cat: 'Wanderfisch', size: '', avgSize: '60–110 cm', closed: '', tip: 'Streng geschützt – sofort zurücksetzen!', isProtected: true },
+        { id: 'f35', name: 'Maifisch', latin: 'Alosa alosa', cat: 'Wanderfisch', size: '', avgSize: '40–65 cm', closed: '', tip: 'Streng geschützt – sofort zurücksetzen!', isProtected: true },
+        { id: 'f36', name: 'Meerneunauge', latin: 'Petromyzon marinus', cat: 'Wanderfisch', size: '', avgSize: '60–100 cm', closed: '', tip: 'Ganzjährig geschützt – sofort zurücksetzen!', isProtected: true },
+        { id: 'f37', name: 'Flussneunauge', latin: 'Lampetra fluviatilis', cat: 'Wanderfisch', size: '', avgSize: '30–50 cm', closed: '', tip: 'Ganzjährig geschützt – sofort zurücksetzen!', isProtected: true },
+        // Meeresfische (Nord- und Ostsee)
+        { id: 'f38', name: 'Dorsch (Kabeljau)', latin: 'Gadus morhua', cat: 'Meeresfisch', size: '38 cm', avgSize: '40–100 cm', closed: '', tip: 'Aktuelle Fangbeschränkungen/Entnahmeverbote in der Ostsee beachten.', isProtected: false },
+        { id: 'f39', name: 'Hering', latin: 'Clupea harengus', cat: 'Meeresfisch', size: '', avgSize: '20–35 cm', closed: '', tip: 'Heringspaternoster in Küstennähe.', isProtected: false },
+        { id: 'f40', name: 'Makrele', latin: 'Scomber scombrus', cat: 'Meeresfisch', size: '20 cm', avgSize: '25–45 cm', closed: '', tip: 'Schnell geführtes Paternoster oder Pilker.', isProtected: false },
+        { id: 'f41', name: 'Scholle', latin: 'Pleuronectes platessa', cat: 'Meeresfisch', size: '25 cm', avgSize: '25–50 cm', closed: '', tip: 'Brandungsangeln mit Wattwurm.', isProtected: false },
+        { id: 'f42', name: 'Flunder', latin: 'Platichthys flesus', cat: 'Meeresfisch', size: '25 cm', avgSize: '25–45 cm', closed: '', tip: 'Brandungsangeln & Mündungsbereiche.', isProtected: false },
+        { id: 'f43', name: 'Kliesche', latin: 'Limanda limanda', cat: 'Meeresfisch', size: '20 cm', avgSize: '20–35 cm', closed: '', tip: 'Häufiger Plattfisch der Nord- und Ostsee.', isProtected: false },
+        { id: 'f44', name: 'Steinbutt', latin: 'Scophthalmus maximus', cat: 'Meeresfisch', size: '30 cm', avgSize: '30–70 cm', closed: '', tip: 'Sandiger Grund; Köderfisch oder Wattwurm.', isProtected: false },
+        { id: 'f45', name: 'Seezunge', latin: 'Solea solea', cat: 'Meeresfisch', size: '24 cm', avgSize: '25–45 cm', closed: '', tip: 'Nachtaktiv auf Sandboden.', isProtected: false },
+        { id: 'f46', name: 'Sprotte', latin: 'Sprattus sprattus', cat: 'Meeresfisch', size: '', avgSize: '10–16 cm', closed: '', tip: 'Schwarmfisch der Nord- und Ostsee.', isProtected: false },
+        { id: 'f47', name: 'Hornhecht', latin: 'Belone belone', cat: 'Meeresfisch', size: '', avgSize: '50–80 cm', closed: '', tip: 'Saison im Frühjahr (Rapsblüte); schmaler Blinker.', isProtected: false },
+        { id: 'f48', name: 'Wolfsbarsch', latin: 'Dicentrarchus labrax', cat: 'Meeresfisch', size: '42 cm', avgSize: '42–80 cm', closed: '', tip: 'Nordsee-Fanglimits (Bag-Limit) beachten.', isProtected: false },
+        // Nachtrag NRW / Ruhr / Kanäle (kleine, seltene & gebietsfremde Arten)
+        { id: 'f49', name: 'Nase', latin: 'Chondrostoma nasus', cat: 'Weißfisch', size: '30 cm', avgSize: '30–50 cm', closed: '01.03.–30.04.', tip: 'Strömungsliebender Schwarmfisch – Schonregeln beachten.', isProtected: true },
+        { id: 'f50', name: 'Zährte', latin: 'Vimba vimba', cat: 'Weißfisch', size: '30 cm', avgSize: '25–45 cm', closed: '01.05.–30.06.', tip: 'Wandernder Karpfenfisch – bitte schonend zurücksetzen.', isProtected: true },
+        { id: 'f51', name: 'Schneider', latin: 'Alburnoides bipunctatus', cat: 'Weißfisch', size: '', avgSize: '10–15 cm', closed: '', tip: 'Ganzjährig geschützt – sofort zurücksetzen!', isProtected: true },
+        { id: 'f52', name: 'Moderlieschen', latin: 'Leucaspius delineatus', cat: 'Weißfisch', size: '', avgSize: '6–10 cm', closed: '', tip: 'Kleiner Schwarmfisch stehender Gewässer.', isProtected: true },
+        { id: 'f53', name: 'Hasel', latin: 'Leuciscus leuciscus', cat: 'Weißfisch', size: '', avgSize: '18–28 cm', closed: '', tip: 'Strömungsbereiche; feine Pose oder Feederrute.', isProtected: false },
+        { id: 'f54', name: 'Elritze', latin: 'Phoxinus phoxinus', cat: 'Weißfisch', size: '', avgSize: '7–12 cm', closed: '', tip: 'Indikatorart sauberer Gewässer – geschützt!', isProtected: true },
+        { id: 'f55', name: 'Schlammpeitzger', latin: 'Misgurnus fossilis', cat: 'Grundfisch', size: '', avgSize: '20–30 cm', closed: '', tip: 'Streng geschützt – sofort zurücksetzen!', isProtected: true },
+        { id: 'f56', name: 'Steinbeißer', latin: 'Cobitis taenia', cat: 'Grundfisch', size: '', avgSize: '8–12 cm', closed: '', tip: 'Streng geschützt – sofort zurücksetzen!', isProtected: true },
+        { id: 'f57', name: 'Dreistachliger Stichling', latin: 'Gasterosteus aculeatus', cat: 'Grundfisch', size: '', avgSize: '5–9 cm', closed: '', tip: 'Kleinfisch in flachen Uferzonen.', isProtected: false },
+        { id: 'f58', name: 'Kaulbarsch', latin: 'Gymnocephalus cernua', cat: 'Grundfisch', size: '', avgSize: '10–20 cm', closed: '', tip: 'Häufiger Beifang am Grund mit Wurm.', isProtected: false },
+        { id: 'f59', name: 'Schwarzmundgrundel', latin: 'Neogobius melanostomus', cat: 'Neozoon', size: '', avgSize: '10–22 cm', closed: '', tip: 'Invasive Grundelart an Steinpackungen der Kanäle & des Rheins.', isProtected: false },
+        { id: 'f60', name: 'Sonnenbarsch', latin: 'Lepomis gibbosus', cat: 'Neozoon', size: '', avgSize: '10–20 cm', closed: '', tip: 'Gebietsfremde Art – nicht in andere Gewässer umsetzen.', isProtected: false }
+      ],
+      catches: [],
+      members: [
+        { id: 'm1', nr: '1001', status: 'Vorstand / Admin', name: 'Volker Karsch', address: 'Altstr. 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '0201 - 67 01 80', dsgvo: true, approved: true, online: true },
+        { id: 'm2', nr: '1002', status: 'Aktiv (Erwachsener)', name: 'slochthowe', address: 'Essen', email: '', phone: '', dsgvo: true, approved: true, online: true },
+        { id: 'm3', nr: '1003', status: 'Aktiv (Erwachsener)', name: 'Max Mustermann', address: 'Essen', email: 'max@beispiel.de', phone: '', dsgvo: true, approved: false, online: false }
+      ]
+    };
+
+    const state = {
+      area: 'public',
+      memberTab: 'start',
+      adminTab: 'members',
+      memberFilter: 'ALL',
+      fbYear: 2026,
+      statYear: 2026,
+      fishCat: 'Alle',
+      session: null, // { role: 'member' | 'admin', user: string, name: string }
+      pendingArea: null,
+      data: loadData()
+    };
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return { ...DEFAULT_DATA, ...parsed };
+        }
+      } catch (err) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveData() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state.data)); } catch (err) {}
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+    function fmtWeight(w) { return (Number(w) || 0).toFixed(1).replace('.', ','); }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function setArea(area) {
+      if (area === 'member' && !state.session) {
+        state.pendingArea = 'member';
+        openLoginModal('member');
+        return;
+      }
+      if (area === 'admin' && (!state.session || state.session.role !== 'admin')) {
+        state.pendingArea = 'admin';
+        openLoginModal('admin');
+        return;
+      }
+      state.area = area;
+      ['public','member','admin'].forEach(a => {
+        document.getElementById('area-' + a).classList.toggle('hidden', a !== area);
+        document.getElementById('role-' + a).classList.toggle('active', a === area);
+      });
+      document.getElementById('member-subnav').classList.toggle('hidden', area !== 'member');
+      document.getElementById('admin-subnav').classList.toggle('hidden', area !== 'admin');
+      if (area === 'member') renderAllMember();
+      if (area === 'admin') renderAllAdmin();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setMemberTab(tab) {
+      state.memberTab = tab;
+      document.querySelectorAll('#area-member > div').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById('mtab-' + tab);
+      if (target) target.classList.remove('hidden');
+      document.querySelectorAll('[data-mtab]').forEach(btn => btn.classList.toggle('active', btn.dataset.mtab === tab));
+      renderAllMember();
+    }
+
+    function setAdminTab(tab) {
+      state.adminTab = tab;
+      ['members','stats','ann','events','waters','fish'].forEach(t => {
+        document.getElementById('atab-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('[data-atab]').forEach(btn => btn.classList.toggle('active', btn.dataset.atab === tab));
+      renderAllAdmin();
+    }
+
+    function toggleTheme() {
+      document.body.classList.remove('night-water-mode');
+      document.getElementById('btn-night-water').classList.remove('active');
+      document.body.classList.toggle('light-mode');
+    }
+
+    function toggleNightWaterMode() {
+      document.body.classList.remove('light-mode');
+      const active = document.body.classList.toggle('night-water-mode');
+      document.getElementById('btn-night-water').classList.toggle('active', active);
+      showToast(active ? 'Nachtmodus am Wasser aktiviert' : 'Nachtmodus deaktiviert');
+    }
+
+    function openContactModal() { document.getElementById('contact-modal').classList.remove('hidden'); }
+    function closeContactModal() { document.getElementById('contact-modal').classList.add('hidden'); }
+    function handleAuthButton() {
+      if (state.session) {
+        state.session = null;
+        document.getElementById('btn-auth').textContent = 'Login';
+        setArea('public');
+        showToast('Erfolgreich abgemeldet.');
+      } else {
+        state.pendingArea = 'member';
+        openLoginModal('member');
+      }
+    }
+    function openLoginModal(targetRole) {
+      const title = document.getElementById('login-modal-title');
+      const desc = document.getElementById('login-modal-desc');
+      const err = document.getElementById('login-error');
+      if (err) err.classList.add('hidden');
+      if (title) title.textContent = targetRole === 'admin' ? 'Vorstand / Admin Login' : 'Mitglieder-Login';
+      if (desc) desc.textContent = targetRole === 'admin'
+        ? 'Dieser Bereich ist passwortgeschützt und nur für den Vorstand und Administratoren zugänglich.'
+        : 'Bitte melde Dich mit Deiner Mitglieds-Nr. / E-Mail und Passwort an. Deine Daten sind gemäß DSGVO geschützt.';
+      document.getElementById('login-modal').classList.remove('hidden');
+    }
+    function closeLoginModal() { document.getElementById('login-modal').classList.add('hidden'); }
+    function submitLogin(e) {
+      e.preventDefault();
+      const user = (document.getElementById('login-user').value || '').trim().toLowerCase();
+      const pass = document.getElementById('login-pass').value || '';
+      const err = document.getElementById('login-error');
+      const isAdmin = (user === 'admin' || user === '1001' || user === 'info@angeln-ev-essen.de') && pass === 'vorstand2026';
+      const isMember = (user === '1002' || user === 'slochthowe' || user === 'max@beispiel.de' || user === '1003') && pass === 'mitglied2026';
+      if (isAdmin) {
+        state.session = { role: 'admin', user, name: 'Vorstand / Admin' };
+      } else if (isMember) {
+        if (state.pendingArea === 'admin') {
+          err.textContent = 'Kein Zugriff: Dieser Bereich ist nur für Vorstand / Admin.';
+          err.classList.remove('hidden');
+          return;
+        }
+        state.session = { role: 'member', user, name: 'Mitglied' };
+      } else {
+        err.textContent = 'Zugangsdaten ungültig. Bitte erneut versuchen.';
+        err.classList.remove('hidden');
+        return;
+      }
+      document.getElementById('btn-auth').textContent = 'Abmelden';
+      document.getElementById('login-pass').value = '';
+      closeLoginModal();
+      const target = state.pendingArea || (state.session.role === 'admin' ? 'admin' : 'member');
+      state.pendingArea = null;
+      setArea(target);
+      showToast(`Willkommen (${state.session.name})!`);
+    }
+    function closeDocModal() { document.getElementById('doc-modal').classList.add('hidden'); }
+
+    function openDocModal(doc) {
+      const title = document.getElementById('doc-modal-title');
+      const body = document.getElementById('doc-modal-body');
+      if (doc === 'satzung') {
+        title.textContent = 'Satzung des Vereins';
+        body.innerHTML = `<p>A.N.G.E.L.N. e.V. Essen · Vereinsregister Nr. 4033 (Amtsgericht Essen) · Altstr. 53, 45359 Essen.</p><p>Die vollständige Satzung liegt in der Geschäftsstelle aus und kann unter <a href="mailto:info@angeln-ev-essen.de" style="color:var(--gold);">info@angeln-ev-essen.de</a> angefordert werden.</p>`;
+      } else if (doc === 'dsgvo') {
+        title.textContent = 'Information zur DSGVO';
+        body.innerHTML = `<p>Erhobene Daten nach Art. 6 (1) lit. b DSGVO: Vor-/Nachname, Anschrift, Geburtsdatum, Ein-/Austrittsdatum, Beitragsart, Fischereiprüfung, Bild-/Videodaten, E-Mail, Telefon, Zahlungsverkehrsdaten, Angelscheinbestellungen, Lehrgangsmeldungen.</p><p><strong>Kontakt:</strong> Altstr. 53, 45359 Essen · Tel. <a href="tel:+49201670180" style="color:var(--gold);">0201 / 670180</a> · Mail: <a href="mailto:a.n.g.e.l.n.ev@gmx.de" style="color:var(--gold);">a.n.g.e.l.n.ev@gmx.de</a> · Sparkasse Essen · IBAN: DE92 3605 0105 0005 305495</p><a class="btn btn-outline" href="https://cdn.website-editor.net/3f0a4e0feb7f4c6b85acbf12d1c245a3/files/uploaded/Info%2520DSGVO.pdf" target="_blank" rel="noopener">Original-PDF öffnen &amp; herunterladen ↗</a>`;
+      } else {
+        title.textContent = 'Fischereilehrgänge 2027';
+        body.innerHTML = `<p><strong>Gebühren (inkl. Arbeitsmaterial):</strong><br>• Erwachsene: 70,00 €<br>• Jugendliche (13–18 J.): 50,00 €<br>• Prüfungsgebühr: 50,00 €</p><p><strong>Kontakt:</strong> Geschäftsstelle <a href="tel:+49201670180" style="color:var(--gold);">0201 - 67 01 80</a> · Lehrgangsleiter <a href="tel:+491772218517" style="color:var(--gold);">0177 - 22 18 517</a></p>`;
+      }
+      document.getElementById('doc-modal').classList.remove('hidden');
+    }
+
+    function saveCatch(e) {
+      e.preventDefault();
+      const dateStr = document.getElementById('c-date').value || '2026-12-18';
+      state.data.catches.unshift({
+        id: 'c_' + Date.now(),
+        water: document.getElementById('c-water').value,
+        fish: document.getElementById('c-fish').value,
+        date: dateStr,
+        year: Number(dateStr.slice(0, 4)) || 2026,
+        count: Number(document.getElementById('c-count').value) || 1,
+        weight: Number(document.getElementById('c-weight').value) || 0,
+        length: Number(document.getElementById('c-length').value) || 0,
+        method: document.getElementById('c-method').value,
+        released: document.getElementById('c-released').checked,
+        note: document.getElementById('c-note').value.trim()
+      });
+      saveData();
+      state.fbYear = Number(dateStr.slice(0, 4)) || 2026;
+      e.target.reset();
+      showToast('Fang gespeichert!');
+      setMemberTab('fangbuch');
+    }
+
+    function deleteCatch(id) {
+      state.data.catches = state.data.catches.filter(c => c.id !== id);
+      saveData();
+      renderAllMember();
+      showToast('Eintrag gelöscht.');
+    }
+
+    function renderAllMember() {
+      const c26 = state.data.catches.filter(c => c.year === 2026);
+      document.getElementById('start-kpi-count').textContent = c26.reduce((s, c) => s + c.count, 0);
+      document.getElementById('start-kpi-weight').textContent = fmtWeight(c26.reduce((s, c) => s + c.weight, 0));
+      const max26 = c26.reduce((m, c) => Math.max(m, c.length), 0);
+      document.getElementById('start-kpi-max').textContent = max26 ? max26 + ' cm' : '—';
+
+      const sortedAnn = [...state.data.announcements].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+      const annHtml = sortedAnn.length ? sortedAnn.map(a => `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+            <div style="display:flex; gap:0.5rem; align-items:center;"><span class="badge">${esc(a.cat)}</span><span style="font-size:0.78rem; color:var(--muted);">${esc(a.date)}</span></div>
+            ${a.pinned ? '<span class="badge badge-gold">Angepinnt</span>' : ''}
+          </div>
+          <h3 class="serif" style="font-size:1.15rem; margin-bottom:0.2rem;">${esc(a.title)}</h3>
+          <p style="color:var(--muted); font-size:0.9rem;">${esc(a.text)}</p>
+        </div>`).join('') : `<div class="card" style="color:var(--muted); font-size:0.9rem;">Aktuell liegen keine neuen Ankündigungen vor.</div>`;
+      document.getElementById('start-announcements-list').innerHTML = annHtml;
+      const pubAnn = document.getElementById('public-announcements-list');
+      if (pubAnn) pubAnn.innerHTML = annHtml;
+
+      renderFangbuch();
+      renderFish();
+      renderWaters();
+      renderVerein();
+      renderStats();
+      renderMyProfile();
+      renderChecklist();
+    }
+
+    function getCurrentMember() {
+      const members = state.data.members || [];
+      return members.find(m => m.id === 'm2') || members[0] || null;
+    }
+
+    function renderMyProfile() {
+      const m = getCurrentMember();
+      if (!m) return;
+      const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
+      setVal('mp-nr', m.nr);
+      setVal('mp-status', m.status);
+      setVal('mp-name', m.name);
+      setVal('mp-birth', m.birth);
+      setVal('mp-address', m.address);
+      setVal('mp-email', m.email);
+      setVal('mp-phone', m.phone);
+      setVal('mp-exam', m.exam);
+      setVal('mp-iban', m.iban);
+      const mpDisabled = document.getElementById('mp-disabled');
+      if (mpDisabled) mpDisabled.checked = !!m.disabledCard;
+    }
+
+    function saveMyProfile(e) {
+      e.preventDefault();
+      const m = getCurrentMember();
+      if (!m) return;
+      m.name = document.getElementById('mp-name').value.trim();
+      m.birth = document.getElementById('mp-birth').value;
+      m.address = document.getElementById('mp-address').value.trim();
+      m.email = document.getElementById('mp-email').value.trim();
+      m.phone = document.getElementById('mp-phone').value.trim();
+      m.exam = document.getElementById('mp-exam').value;
+      m.iban = document.getElementById('mp-iban').value.trim();
+      saveData();
+      renderAdminMembers();
+      showToast('Deine Daten wurden aktualisiert!');
+    }
+
+    const CHECKLIST_ITEMS = [
+      'Fischereischein (gültig)',
+      'Erlaubnisschein / Fangbuch',
+      'Maßband & Kugelschreiber',
+      'Kescher & Hakenlöser',
+      'Mülltüte (Ufer sauber halten)'
+    ];
+
+    function renderChecklist() {
+      const el = document.getElementById('angler-checklist');
+      if (!el) return;
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem('angeln_checklist_v1') || '{}'); } catch (e) {}
+      el.innerHTML = CHECKLIST_ITEMS.map((item, i) => `
+        <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+          <input type="checkbox" ${saved[i] ? 'checked' : ''} onchange="toggleChecklist(${i}, this.checked)" />
+          <span style="${saved[i] ? 'text-decoration:line-through; opacity:0.65;' : ''}">${esc(item)}</span>
+        </label>`).join('');
+    }
+
+    function toggleChecklist(idx, checked) {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem('angeln_checklist_v1') || '{}'); } catch (e) {}
+      saved[idx] = !!checked;
+      try { localStorage.setItem('angeln_checklist_v1', JSON.stringify(saved)); } catch (e) {}
+      renderChecklist();
+    }
+
+    function isClosedToday(closedStr) {
+      if (!closedStr || !closedStr.includes('–')) return false;
+      const now = new Date();
+      const cur = (now.getMonth() + 1) * 100 + now.getDate();
+      const [start, end] = closedStr.split('–').map(s => s.trim().replace(/\.$/, '').split('.').map(Number));
+      if (start.length < 2 || end.length < 2) return false;
+      const sVal = start[1] * 100 + start[0];
+      const eVal = end[1] * 100 + end[0];
+      return sVal <= eVal ? (cur >= sVal && cur <= eVal) : (cur >= sVal || cur <= eVal);
+    }
+
+    function renderFangbuch() {
+      document.getElementById('fb-year-pills').innerHTML = YEARS.map(y => `
+        <button class="pill-btn ${state.fbYear === y ? 'active' : ''}" onclick="state.fbYear=${y}; renderFangbuch();">${y}</button>`).join('');
+      const list = state.data.catches.filter(c => c.year === state.fbYear);
+      document.getElementById('fb-kpi-count').textContent = list.reduce((s, c) => s + c.count, 0);
+      document.getElementById('fb-kpi-weight').textContent = fmtWeight(list.reduce((s, c) => s + c.weight, 0));
+      const maxL = list.reduce((m, c) => Math.max(m, c.length), 0);
+      document.getElementById('fb-kpi-max').textContent = maxL ? maxL + ' cm' : '—';
+      const container = document.getElementById('fb-list-container');
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-state"><div style="font-size:2.2rem;">🎣</div><h3>Noch keine Fänge in ${state.fbYear}</h3><p>Trage Deinen ersten Fang ein, damit er hier und in der Jahresstatistik erscheint.</p><button class="btn btn-primary" onclick="setMemberTab('fang-neu')">+ Fang eintragen</button></div>`;
+        return;
+      }
+      container.innerHTML = `<div class="grid">${list.map(c => `
+        <div class="card" style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap;">
+          <div>
+            <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.25rem;">
+              <strong class="serif" style="font-size:1.15rem;">${esc(c.fish)}</strong>
+              <span class="badge">${esc(c.water)}</span>
+              ${c.released ? '<span class="badge badge-success">Zurückgesetzt</span>' : ''}
+            </div>
+            <div style="font-size:0.84rem; color:var(--muted);">${esc(c.date)} · ${c.count}× · ${fmtWeight(c.weight)} kg${c.length ? ' · ' + c.length + ' cm' : ''}${c.method ? ' · ' + esc(c.method) : ''}</div>
+            ${c.note ? `<div style="font-size:0.82rem; color:var(--muted); margin-top:0.25rem;">${esc(c.note)}</div>` : ''}
+          </div>
+          <button class="btn btn-danger" onclick="deleteCatch('${c.id}')">Löschen</button>
+        </div>`).join('')}</div>`;
+    }
+
+    function renderFish() {
+      document.getElementById('fish-cat-pills').innerHTML = FISH_CATS.map(cat => `
+        <button class="pill-btn ${state.fishCat === cat ? 'active' : ''}" onclick="state.fishCat='${cat}'; renderFish();">${cat}</button>`).join('');
+      const q = (document.getElementById('fish-search').value || '').toLowerCase();
+      const filtered = state.data.fish.filter(f => {
+        const matchCat = state.fishCat === 'Alle' ? true :
+          state.fishCat === 'Fangbar (Erlaubt)' ? !f.isProtected :
+          state.fishCat === 'Verboten / Geschont' ? !!f.isProtected : f.cat === state.fishCat;
+        const matchQ = !q || f.name.toLowerCase().includes(q) || (f.latin || '').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      document.getElementById('fish-grid').innerHTML = filtered.map(f => {
+        const closedNow = !f.isProtected && isClosedToday(f.closed);
+        return `
+        <div class="card" style="${(f.isProtected || closedNow) ? 'border-color:rgba(224,108,117,0.4);' : ''}">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.35rem;">
+            <div><h3 class="serif" style="font-size:1.15rem;">${esc(f.name)}</h3><div style="font-size:0.78rem; color:var(--muted); font-style:italic;">${esc(f.latin)}</div></div>
+            <span class="badge">${esc(f.cat)}</span>
+          </div>
+          <span class="badge ${f.isProtected || closedNow ? 'badge-danger' : 'badge-success'}">${f.isProtected ? 'Geschützt / Verboten' : (closedNow ? 'Aktuell Schonzeit' : 'Aktuell frei')}</span>
+          ${(f.avgSize || f.size || f.closed) ? `<div style="font-size:0.82rem; margin-top:0.4rem;">${f.avgSize ? `Größe <strong>${esc(f.avgSize)}</strong>` : ''}${f.avgSize && (f.size || f.closed) ? ' · ' : ''}${f.size ? `Mindestmaß <strong>${esc(f.size)}</strong>` : ''}${f.size && f.closed ? ' · ' : ''}${f.closed ? `Schonzeit <strong>${esc(f.closed)}</strong>` : ''}</div>` : ''}
+          ${f.tip ? `<div style="font-size:0.85rem; color:${f.isProtected ? 'var(--danger)' : 'var(--gold)'}; margin-top:0.35rem;">${esc(f.tip)}</div>` : ''}
+        </div>`;
+      }).join('');
+    }
+
+    function renderWaters() {
+      document.getElementById('waters-list').innerHTML = state.data.waters.map(w => `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;"><h3 class="serif" style="font-size:1.25rem;">${esc(w.name)}</h3><span class="badge">${esc(w.type)}</span></div>
+          <p style="color:var(--muted); font-size:0.9rem; margin-top:0.4rem;">${esc(w.desc)}</p>
+          <div class="permit-bar"><strong>Erlaubnisschein:</strong> ${esc(w.permit)}</div>
+          <div style="font-size:0.84rem; color:var(--muted); margin-bottom:0.3rem;"><strong>Regeln:</strong> ${esc(w.rules)}</div>
+          ${w.species ? `<div style="font-size:0.84rem; margin-bottom:0.25rem;"><strong>Hauptfischarten:</strong> ${esc(w.species)}</div>` : ''}
+          ${w.bans ? `<div style="font-size:0.84rem; color:var(--danger);"><strong>Verbote:</strong> ${esc(w.bans)}</div>` : ''}
+        </div>`).join('');
+    }
+
+    function renderVerein() {
+      document.getElementById('verein-events-list').innerHTML = state.data.events.map(ev => `
+        <div class="event-row"><div class="event-date">${esc(ev.date)}</div><div><div class="event-title">${esc(ev.title)}</div><div class="event-desc">${esc(ev.desc)}</div></div></div>`).join('');
+    }
+
+    function renderStats() {
+      document.getElementById('stat-year-pills').innerHTML = YEARS.map(y => `
+        <button class="pill-btn ${state.statYear === y ? 'active' : ''}" onclick="state.statYear=${y}; renderStats();">${y}</button>`).join('');
+      const list = state.data.catches.filter(c => c.year === state.statYear);
+      const card = document.getElementById('stat-report-card');
+      const header = `<span class="eyebrow">A.N.G.E.L.N. e.V. · Essen</span><h2 class="serif" style="font-size:1.55rem;">Fangstatistik ${state.statYear}</h2><div style="font-size:0.82rem; color:var(--muted); padding-bottom:1rem; border-bottom:1px solid var(--border); margin-bottom:1rem;">slochthowe · Stand 18.12.2026</div>`;
+      if (!list.length) {
+        card.innerHTML = header + `<div style="text-align:center; padding:2.5rem 1rem; color:var(--muted);">Für ${state.statYear} sind keine Fänge erfasst.</div>`;
+        return;
+      }
+      const byFish = {}; const byWater = {};
+      list.forEach(c => {
+        byFish[c.fish] = byFish[c.fish] || { count: 0, weight: 0 };
+        byFish[c.fish].count += c.count; byFish[c.fish].weight += c.weight;
+        byWater[c.water] = byWater[c.water] || { count: 0, weight: 0 };
+        byWater[c.water].count += c.count; byWater[c.water].weight += c.weight;
+      });
+      card.innerHTML = header + `<div class="grid grid-2">
+        <div><h3 class="serif" style="margin-bottom:0.4rem;">Nach Fischart</h3><table class="stat-table"><thead><tr><th>Fischart</th><th>Anzahl</th><th>Gewicht</th></tr></thead><tbody>${Object.entries(byFish).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.count}</td><td>${fmtWeight(v.weight)} kg</td></tr>`).join('')}</tbody></table></div>
+        <div><h3 class="serif" style="margin-bottom:0.4rem;">Nach Gewässer</h3><table class="stat-table"><thead><tr><th>Gewässer</th><th>Anzahl</th><th>Gewicht</th></tr></thead><tbody>${Object.entries(byWater).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.count}</td><td>${fmtWeight(v.weight)} kg</td></tr>`).join('')}</tbody></table></div>
+      </div>`;
+    }
+
+    function renderAllAdmin() {
+      renderAdminMembers();
+      renderAdminStats();
+      document.getElementById('admin-ann-list').innerHTML = state.data.announcements.map(a => `
+        <div style="display:flex; justify-content:space-between; gap:0.75rem; padding:0.75rem; background:var(--bg-elev); border:1px solid var(--border); border-radius:10px;">
+          <div><div style="display:flex; gap:0.4rem; margin-bottom:0.2rem;"><span class="badge">${esc(a.cat)}</span><span style="font-size:0.75rem; color:var(--muted);">${esc(a.date)}</span></div><div style="font-weight:600;">${esc(a.title)}</div></div>
+          <button class="btn btn-danger" onclick="delItem('announcements','${a.id}')">Löschen</button>
+        </div>`).join('');
+      document.getElementById('admin-events-list').innerHTML = state.data.events.map(ev => `
+        <div class="event-row" style="justify-content:space-between; align-items:center;">
+          <div style="display:flex; gap:0.9rem;"><div class="event-date">${esc(ev.date)}</div><div><div class="event-title">${esc(ev.title)}</div><div class="event-desc">${esc(ev.desc)}</div></div></div>
+          <button class="btn btn-danger" onclick="delItem('events','${ev.id}')">Löschen</button>
+        </div>`).join('');
+      document.getElementById('admin-waters-list').innerHTML = state.data.waters.map(w => `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; padding:0.75rem; background:var(--bg-elev); border:1px solid var(--border); border-radius:10px;">
+          <div><div style="font-weight:600;">${esc(w.name)}</div><div style="font-size:0.78rem; color:var(--muted);">${esc(w.type)} · ${esc(w.permit)}</div></div>
+          <div style="display:flex; gap:0.4rem;">
+            <button class="btn btn-outline" style="padding:0.38rem 0.78rem; font-size:0.8rem;" onclick="editWater('${w.id}')">Bearbeiten</button>
+            <button class="btn btn-danger" onclick="delItem('waters','${w.id}')">Löschen</button>
+          </div>
+        </div>`).join('');
+      document.getElementById('admin-fish-list').innerHTML = state.data.fish.map(f => `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; padding:0.7rem; background:var(--bg-elev); border:1px solid var(--border); border-radius:10px;">
+          <div><div style="font-weight:600;">${esc(f.name)} ${f.latin ? `<span style="font-weight:400; font-style:italic; font-size:0.82rem; color:var(--muted);">(${esc(f.latin)})</span>` : ''}</div><div style="font-size:0.76rem; color:var(--muted);">${esc(f.cat)}${f.avgSize ? ' · Größe ' + esc(f.avgSize) : ''}${f.size ? ' · Mindestmaß ' + esc(f.size) : ''}${f.isProtected ? ' · Geschützt' : ''}</div></div>
+          <button class="btn btn-danger" onclick="delItem('fish','${f.id}')">Löschen</button>
+        </div>`).join('');
+    }
+
+    function getFilteredAdminCatches() {
+      const water = document.getElementById('admin-stat-water')?.value || 'ALL';
+      return (state.data.catches || []).filter(c => {
+        const yMatch = Number(c.year) === Number(state.statYear);
+        const wMatch = water === 'ALL' || c.water === water;
+        return yMatch && wMatch;
+      });
+    }
+
+    function renderAdminStats() {
+      const yearPills = document.getElementById('admin-stat-year-pills');
+      if (yearPills) {
+        yearPills.innerHTML = YEARS.map(y => `
+          <button class="pill-btn ${state.statYear === y ? 'active' : ''}" onclick="state.statYear=${y}; renderAdminStats();">${y}</button>`).join('');
+      }
+      const list = getFilteredAdminCatches();
+      const waterFilter = document.getElementById('admin-stat-water')?.value || 'ALL';
+      const totalCount = list.reduce((s, c) => s + (Number(c.count) || 0), 0);
+      const totalWeight = list.reduce((s, c) => s + (Number(c.weight) || 0), 0);
+      const releasedCount = list.filter(c => c.released).reduce((s, c) => s + (Number(c.count) || 0), 0);
+
+      const elEntries = document.getElementById('adm-stat-entries');
+      if (elEntries) elEntries.textContent = list.length;
+      const elCount = document.getElementById('adm-stat-count');
+      if (elCount) elCount.textContent = totalCount;
+      const elWeight = document.getElementById('adm-stat-weight');
+      if (elWeight) elWeight.textContent = fmtWeight(totalWeight);
+      const elRel = document.getElementById('adm-stat-released');
+      if (elRel) elRel.textContent = releasedCount;
+
+      const card = document.getElementById('admin-stat-report-card');
+      if (!card) return;
+
+      const header = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap; padding-bottom:0.85rem; border-bottom:1px solid var(--border); margin-bottom:1rem;">
+          <div>
+            <span class="eyebrow">Offizielle Vereinsmeldung · Fischereibehörde</span>
+            <h3 class="serif" style="font-size:1.4rem;">A.N.G.E.L.N. e.V. Essen — Jahresfangstatistik ${state.statYear}</h3>
+            <div style="font-size:0.82rem; color:var(--muted);">Vereinsregister Nr. 4033 (AG Essen) · Altstr. 53, 45359 Essen · Gewässer: ${esc(waterFilter === 'ALL' ? 'Alle Vereinsgewässer' : waterFilter)}</div>
+          </div>
+          <div style="font-size:0.82rem; color:var(--muted); text-align:right;">
+            <div>Stand: 18.12.2026</div>
+            <div>Mitglieder erfasst: ${(state.data.members || []).length}</div>
+          </div>
+        </div>`;
+
+      if (!list.length) {
+        card.innerHTML = header + `<div style="text-align:center; padding:2rem 1rem; color:var(--muted);">Für ${state.statYear} (${esc(waterFilter === 'ALL' ? 'alle Gewässer' : waterFilter)}) liegen noch keine Fangmeldungen vor.</div>`;
+        return;
+      }
+
+      const byFish = {};
+      const byWater = {};
+      list.forEach(c => {
+        const cnt = Number(c.count) || 0;
+        const wgt = Number(c.weight) || 0;
+        byFish[c.fish] = byFish[c.fish] || { count: 0, weight: 0, released: 0 };
+        byFish[c.fish].count += cnt;
+        byFish[c.fish].weight += wgt;
+        if (c.released) byFish[c.fish].released += cnt;
+
+        byWater[c.water] = byWater[c.water] || { count: 0, weight: 0, entries: 0 };
+        byWater[c.water].count += cnt;
+        byWater[c.water].weight += wgt;
+        byWater[c.water].entries += 1;
+      });
+
+      card.innerHTML = header + `
+        <div class="grid grid-2" style="margin-bottom:1.25rem;">
+          <div>
+            <h4 class="serif" style="margin-bottom:0.45rem;">Gesamtübersicht nach Fischart</h4>
+            <table class="stat-table">
+              <thead><tr><th>Fischart</th><th>Menge</th><th>Gewicht (kg)</th><th>Ø Gewicht</th><th>Zurückgesetzt</th></tr></thead>
+              <tbody>
+                ${Object.entries(byFish).sort((a, b) => b[1].weight - a[1].weight).map(([k, v]) => `
+                  <tr>
+                    <td><strong>${esc(k)}</strong></td>
+                    <td>${v.count}</td>
+                    <td>${fmtWeight(v.weight)} kg</td>
+                    <td>${v.count ? fmtWeight(v.weight / v.count) + ' kg' : '—'}</td>
+                    <td>${v.released}</td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h4 class="serif" style="margin-bottom:0.45rem;">Gesamtübersicht nach Gewässer</h4>
+            <table class="stat-table">
+              <thead><tr><th>Gewässer</th><th>Meldungen</th><th>Menge</th><th>Gewicht (kg)</th></tr></thead>
+              <tbody>
+                ${Object.entries(byWater).sort((a, b) => b[1].weight - a[1].weight).map(([k, v]) => `
+                  <tr>
+                    <td><strong>${esc(k)}</strong></td>
+                    <td>${v.entries}</td>
+                    <td>${v.count}</td>
+                    <td>${fmtWeight(v.weight)} kg</td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div style="font-size:0.82rem; color:var(--muted); border-top:1px solid var(--border); padding-top:0.75rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+          <span><strong>Summe:</strong> ${totalCount} Stück · ${fmtWeight(totalWeight)} kg</span>
+          <span>Unterschrift Vorstand / Fischereiaufseher: ________________________</span>
+        </div>`;
+    }
+
+    function exportAdminStatsCsv() {
+      const list = getFilteredAdminCatches();
+      if (!list.length) {
+        showToast('Keine Fänge für den Export vorhanden.');
+        return;
+      }
+      const rows = [
+        ['Jahr', 'Datum', 'Gewaesser', 'Fischart', 'Menge', 'Gewicht_kg', 'Laenge_cm', 'Methode', 'Zurueckgesetzt'],
+        ...list.map(c => [
+          c.year, c.date, c.water, c.fish, c.count, Number(c.weight || 0).toFixed(2), c.length || 0, c.method || '', c.released ? 'Ja' : 'Nein'
+        ])
+      ];
+      const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')).join('\n');
+      const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `fangstatistik_angeln_ev_${state.statYear}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('CSV-Export erstellt!');
+    }
+
+    function printAuthorityReport() {
+      setArea('admin');
+      setAdminTab('stats');
+      renderAdminStats();
+      setTimeout(() => window.print(), 120);
+    }
+
+    function renderAdminMembers() {
+      const members = state.data.members || [];
+      document.getElementById('adm-kpi-total').textContent = members.length;
+      document.getElementById('adm-kpi-active').textContent = members.filter(m => !m.leave && m.status !== 'Passiv').length;
+      document.getElementById('adm-kpi-youth').textContent = members.filter(m => !m.leave && m.status === 'Jugendgruppe').length;
+      const dsgvoOk = members.filter(m => m.dsgvo).length;
+      document.getElementById('adm-kpi-dsgvo').textContent = `${dsgvoOk} / ${members.length}`;
+      document.getElementById('admin-member-count').textContent = `${members.length} Mitglieder`;
+
+      const filterPills = document.getElementById('admin-member-filter-pills');
+      if (filterPills) {
+        const pendingCnt = members.filter(m => m.approved === false).length;
+        const onlineCnt = members.filter(m => m.online).length;
+        const disabledCnt = members.filter(m => m.disabledCard).length;
+        const opts = [
+          { k: 'ALL', l: `Alle (${members.length})` },
+          { k: 'PENDING', l: `Wartet auf Freigabe (${pendingCnt})` },
+          { k: 'APPROVED', l: 'Freigegeben' },
+          { k: 'ONLINE', l: `Online (${onlineCnt})` },
+          { k: 'DISABLED', l: `Behindertenausweis (${disabledCnt})` }
+        ];
+        filterPills.innerHTML = opts.map(o => `
+          <button class="pill-btn ${state.memberFilter === o.k ? 'active' : ''}" onclick="state.memberFilter='${o.k}'; renderAdminMembers();">${o.l}</button>`).join('');
+      }
+
+      const q = (document.getElementById('admin-member-search')?.value || '').toLowerCase();
+      const filtered = members.filter(m => {
+        const matchQ = !q || (m.name || '').toLowerCase().includes(q) || (m.nr || '').toLowerCase().includes(q) || (m.email || '').toLowerCase().includes(q);
+        const matchF = state.memberFilter === 'ALL' ? true :
+          state.memberFilter === 'PENDING' ? m.approved === false :
+          state.memberFilter === 'APPROVED' ? m.approved !== false :
+          state.memberFilter === 'ONLINE' ? !!m.online :
+          state.memberFilter === 'DISABLED' ? !!m.disabledCard : true;
+        return matchQ && matchF;
+      });
+      const listEl = document.getElementById('admin-members-list');
+      if (!filtered.length) {
+        listEl.innerHTML = `<div style="text-align:center; color:var(--muted); padding:1.5rem 0.5rem;">Keine Mitglieder gefunden.</div>`;
+        return;
+      }
+      listEl.innerHTML = filtered.map(m => {
+        const isApproved = m.approved !== false;
+        return `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem; padding:0.75rem; background:var(--bg-elev); border:1px solid ${isApproved ? 'var(--border)' : 'rgba(212,163,89,0.5)'}; border-radius:10px; flex-wrap:wrap;">
+          <div>
+            <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.2rem;">
+              <strong>${esc(m.name)}</strong>
+              <span class="badge">Nr. ${esc(m.nr)}</span>
+              ${m.online ? '<span class="badge badge-success">● Online</span>' : ''}
+              <span class="badge ${isApproved ? 'badge-success' : 'badge-gold'}">${isApproved ? 'Freigegeben' : 'Wartet'}</span>
+              <span class="badge ${m.leave ? 'badge-danger' : 'badge-gold'}">${esc(m.leave ? 'Ausgetreten' : m.status)}</span>
+              ${m.dsgvo ? '<span class="badge badge-success">DSGVO OK</span>' : '<span class="badge badge-danger">DSGVO fehlt</span>'}
+              ${m.disabledCard ? '<span class="badge badge-gold">♿ Behindertenausweis (Ermäßigung)</span>' : ''}
+            </div>
+            <div style="font-size:0.78rem; color:var(--muted);">${esc(m.email || '')} ${m.phone ? '· ' + esc(m.phone) : ''} ${m.address ? '· ' + esc(m.address) : ''}</div>
+          </div>
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            <button class="btn ${isApproved ? 'btn-outline' : 'btn-primary'}" style="padding:0.38rem 0.78rem; font-size:0.8rem;" onclick="toggleMemberApproval('${m.id}')">${isApproved ? 'Sperren' : '✓ Freigeben'}</button>
+            <button class="btn btn-outline" style="padding:0.38rem 0.78rem; font-size:0.8rem;" onclick="openMemberMsgModal('${m.id}')">✉ Nachricht</button>
+            <button class="btn btn-outline" style="padding:0.38rem 0.78rem; font-size:0.8rem;" onclick="editMember('${m.id}')">Bearbeiten</button>
+            <button class="btn btn-danger" onclick="delItem('members','${m.id}')">Entfernen</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function toggleMemberApproval(id) {
+      const m = state.data.members.find(x => x.id === id);
+      if (!m) return;
+      m.approved = m.approved === false ? true : false;
+      saveData();
+      renderAdminMembers();
+      showToast(m.approved ? `${m.name} wurde freigegeben!` : `${m.name} wurde gesperrt.`);
+    }
+
+    function openMemberMsgModal(id) {
+      const m = state.data.members.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById('msg-member-id').value = m.id;
+      document.getElementById('member-msg-title').textContent = `Nachricht an ${m.name}`;
+      document.getElementById('msg-subject').value = '';
+      document.getElementById('msg-body').value = '';
+      const mailLink = document.getElementById('msg-mailto-link');
+      if (m.email) {
+        mailLink.href = `mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent('Nachricht vom A.N.G.E.L.N. e.V. Vorstand')}`;
+        mailLink.classList.remove('hidden');
+      } else {
+        mailLink.classList.add('hidden');
+      }
+      document.getElementById('member-msg-modal').classList.remove('hidden');
+    }
+
+    function closeMemberMsgModal() {
+      document.getElementById('member-msg-modal').classList.add('hidden');
+    }
+
+    function sendMemberMessage(e) {
+      e.preventDefault();
+      const id = document.getElementById('msg-member-id').value;
+      const m = state.data.members.find(x => x.id === id);
+      closeMemberMsgModal();
+      showToast(`Nachricht an ${m ? m.name : 'Mitglied'} gesendet!`);
+    }
+
+    function saveMember(e) {
+      e.preventDefault();
+      const editId = document.getElementById('m-id').value;
+      const existing = editId ? state.data.members.find(m => m.id === editId) : null;
+      const memberData = {
+        id: editId || ('m_' + Date.now()),
+        nr: document.getElementById('m-nr').value.trim(),
+        status: document.getElementById('m-status').value,
+        name: document.getElementById('m-name').value.trim(),
+        birth: document.getElementById('m-birth').value,
+        address: document.getElementById('m-address').value.trim(),
+        email: document.getElementById('m-email').value.trim(),
+        phone: document.getElementById('m-phone').value.trim(),
+        join: document.getElementById('m-join').value,
+        leave: document.getElementById('m-leave').value,
+        exam: document.getElementById('m-exam').value,
+        iban: document.getElementById('m-iban').value.trim(),
+        note: document.getElementById('m-note').value.trim(),
+        dsgvo: document.getElementById('m-dsgvo').checked,
+        disabledCard: document.getElementById('m-disabled').checked,
+        approved: existing ? existing.approved !== false : true,
+        online: existing ? !!existing.online : false
+      };
+      if (editId) {
+        const idx = state.data.members.findIndex(m => m.id === editId);
+        if (idx !== -1) state.data.members[idx] = memberData;
+        showToast('Mitglied aktualisiert!');
+      } else {
+        state.data.members.unshift(memberData);
+        showToast('Mitglied hinzugefügt!');
+      }
+      saveData(); resetMemberForm(); renderAdminMembers();
+    }
+
+    function editMember(id) {
+      const m = state.data.members.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById('m-id').value = m.id;
+      document.getElementById('m-nr').value = m.nr || '';
+      document.getElementById('m-status').value = m.status || 'Aktiv (Erwachsener)';
+      document.getElementById('m-name').value = m.name || '';
+      document.getElementById('m-birth').value = m.birth || '';
+      document.getElementById('m-address').value = m.address || '';
+      document.getElementById('m-email').value = m.email || '';
+      document.getElementById('m-phone').value = m.phone || '';
+      document.getElementById('m-join').value = m.join || '';
+      document.getElementById('m-leave').value = m.leave || '';
+      document.getElementById('m-exam').value = m.exam || '';
+      document.getElementById('m-iban').value = m.iban || '';
+      document.getElementById('m-note').value = m.note || '';
+      document.getElementById('m-dsgvo').checked = !!m.dsgvo;
+      document.getElementById('m-disabled').checked = !!m.disabledCard;
+      document.getElementById('member-form-title').textContent = 'Mitglied bearbeiten';
+      document.getElementById('member-save-btn').textContent = 'Änderungen speichern';
+      document.getElementById('member-cancel-btn').classList.remove('hidden');
+    }
+
+    function resetMemberForm() {
+      document.getElementById('form-member').reset();
+      document.getElementById('m-id').value = '';
+      document.getElementById('m-dsgvo').checked = true;
+      document.getElementById('m-disabled').checked = false;
+      document.getElementById('member-form-title').textContent = 'Neues Mitglied anlegen';
+      document.getElementById('member-save-btn').textContent = 'Mitglied speichern';
+      document.getElementById('member-cancel-btn').classList.add('hidden');
+    }
+
+    function saveWater(e) {
+      e.preventDefault();
+      const editId = document.getElementById('w-id').value;
+      const waterData = {
+        id: editId || ('w_' + Date.now()),
+        name: document.getElementById('w-name').value.trim(),
+        type: document.getElementById('w-type').value,
+        desc: document.getElementById('w-desc').value.trim(),
+        permit: document.getElementById('w-permit').value.trim(),
+        rules: document.getElementById('w-rules').value.trim(),
+        species: document.getElementById('w-species').value.trim(),
+        bans: document.getElementById('w-bans').value.trim()
+      };
+      if (editId) {
+        const idx = state.data.waters.findIndex(w => w.id === editId);
+        if (idx !== -1) state.data.waters[idx] = waterData;
+        showToast('Gewässer aktualisiert!');
+      } else {
+        state.data.waters.push(waterData);
+        showToast('Gewässer hinzugefügt!');
+      }
+      saveData(); resetWaterForm(); renderAllAdmin(); renderAllMember();
+    }
+
+    function editWater(id) {
+      const w = state.data.waters.find(x => x.id === id);
+      if (!w) return;
+      document.getElementById('w-id').value = w.id;
+      document.getElementById('w-name').value = w.name || '';
+      document.getElementById('w-type').value = w.type || 'Kanal';
+      document.getElementById('w-desc').value = w.desc || '';
+      document.getElementById('w-permit').value = w.permit || '';
+      document.getElementById('w-rules').value = w.rules || '';
+      document.getElementById('w-species').value = w.species || '';
+      document.getElementById('w-bans').value = w.bans || '';
+      document.getElementById('water-form-title').textContent = 'Gewässer bearbeiten';
+      document.getElementById('water-save-btn').textContent = 'Änderungen speichern';
+      document.getElementById('water-cancel-btn').classList.remove('hidden');
+    }
+
+    function resetWaterForm() {
+      document.getElementById('form-water').reset();
+      document.getElementById('w-id').value = '';
+      document.getElementById('water-form-title').textContent = 'Neues Gewässer';
+      document.getElementById('water-save-btn').textContent = 'Gewässer hinzufügen';
+      document.getElementById('water-cancel-btn').classList.add('hidden');
+    }
+
+    function addAnnouncement(e) {
+      e.preventDefault();
+      state.data.announcements.unshift({
+        id: 'a_' + Date.now(),
+        title: document.getElementById('a-title').value.trim(),
+        cat: document.getElementById('a-cat').value,
+        date: document.getElementById('a-date').value.trim(),
+        pinned: document.getElementById('a-pin').checked,
+        text: document.getElementById('a-text').value.trim()
+      });
+      saveData(); e.target.reset(); renderAllAdmin(); renderAllMember(); showToast('Ankündigung veröffentlicht!');
+    }
+
+    function addEvent(e) {
+      e.preventDefault();
+      state.data.events.push({
+        id: 'e_' + Date.now(),
+        date: document.getElementById('e-date').value.trim(),
+        title: document.getElementById('e-title').value.trim(),
+        desc: document.getElementById('e-desc').value.trim()
+      });
+      saveData(); e.target.reset(); renderAllAdmin(); renderAllMember(); showToast('Termin gespeichert!');
+    }
+
+    function addFish(e) {
+      e.preventDefault();
+      state.data.fish.push({
+        id: 'f_' + Date.now(),
+        name: document.getElementById('f-name').value.trim(),
+        latin: document.getElementById('f-latin').value.trim(),
+        cat: document.getElementById('f-cat').value,
+        size: document.getElementById('f-size').value.trim(),
+        avgSize: document.getElementById('f-avg-size').value.trim(),
+        closed: document.getElementById('f-closed').value.trim(),
+        tip: document.getElementById('f-tip').value.trim(),
+        isProtected: document.getElementById('f-protected').checked
+      });
+      saveData(); e.target.reset(); renderAllAdmin(); renderAllMember(); showToast('Fischart gespeichert!');
+    }
+
+    function delItem(key, id) {
+      state.data[key] = state.data[key].filter(x => x.id !== id);
+      if (key === 'waters' && document.getElementById('w-id').value === id) resetWaterForm();
+      if (key === 'members' && document.getElementById('m-id').value === id) resetMemberForm();
+      saveData(); renderAllAdmin(); renderAllMember(); showToast('Eintrag gelöscht.');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAllMember();
+      renderAllAdmin();
+    });
+  </script>
+</body>
+</html>
