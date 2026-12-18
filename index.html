@@ -415,7 +415,7 @@
         </button>
         <button class="card card-hover" style="text-align:left;" onclick="setArea('member'); setMemberTab('statistik');">
           <div style="font-weight:700;">Fangstatistik (digital &amp; PDF)</div>
-          <div style="font-size:0.84rem; color:var(--muted);">Kanäle, Ems, Lippe &amp; Untere Ruhr →</div>
+          <div style="font-size:0.84rem; color:var(--muted);">Kanäle, Ems, Lippe, Untere Ruhr &amp; Rhein →</div>
         </button>
       </div>
 
@@ -431,16 +431,56 @@
         </div>
       </div>
 
-      <!-- Administrator & Technischer Kontakt -->
+      <!-- Kontakt, Vorstand & Administrator -->
       <div class="card" style="margin-top:1rem;">
-        <span class="eyebrow">Administration &amp; Technik</span>
-        <h2 class="serif" style="font-size:1.15rem; margin-bottom:0.35rem;">Administrator der Homepage</h2>
-        <p style="font-size:0.88rem; color:var(--muted); margin-bottom:0.5rem;">
-          Verantwortlich für Pflege, Mitgliederfreigaben, Zugänge und technische Betreuung dieser Vereins-App im Auftrag von <strong>A.N.G.E.L.N. e.V. Essen</strong> (1. Vors. Volker Karsch · 2. Vors. Karsten Verl).
+        <span class="eyebrow">Kontakt &amp; Vereinsführung</span>
+        <h2 class="serif" style="font-size:1.25rem; margin-bottom:0.75rem;">Kontakt, Vorstand &amp; Administrator</h2>
+
+        <div class="grid grid-2" style="gap:0.75rem; font-size:0.88rem; color:var(--text); margin-bottom:1rem;">
+          <div style="display:flex; flex-direction:column; gap:0.32rem;">
+            <div><strong style="color:var(--muted);">Geschäftsstelle:</strong> Altstraße 53, 45359 Essen</div>
+            <div><strong style="color:var(--muted);">Vorstand:</strong> Volker Karsch</div>
+            <div><strong style="color:var(--muted);">Stellv. Vorstand:</strong> Dr. Gerrit Schwiertz</div>
+            <div><strong style="color:var(--muted);">Geschäftsführung:</strong> Martina Karsch</div>
+            <div><strong style="color:var(--muted);">Schriftführerin:</strong> Alexandra Schulte-Schwiertz</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:0.32rem;">
+            <div><strong style="color:var(--muted);">Jugendwart:</strong> Bernd Schurna</div>
+            <div><strong style="color:var(--muted);">Gewässerwart:</strong> Markus Rau</div>
+            <div><strong style="color:var(--muted);">Vereinsregister:</strong> Nr. 4033 – Amtsgericht Essen</div>
+            <div><strong style="color:var(--muted);">Steuernummer:</strong> 110/5719/033-0</div>
+            <div><strong style="color:var(--muted);">Administrator:</strong> Stephan Gohlisch</div>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="gap:0.75rem; padding-top:0.85rem; border-top:1px solid var(--border);">
+          <a class="btn btn-outline" style="justify-content:flex-start; gap:0.65rem; padding:0.7rem 0.95rem;" href="tel:+49201670180">
+            <span style="font-size:1.15rem;">📞</span>
+            <span style="display:flex; flex-direction:column; align-items:flex-start; line-height:1.25;">
+              <small style="color:var(--muted); font-size:0.74rem; font-weight:400;">Du kannst uns anrufen:</small>
+              <strong>0201 - 67 01 80</strong>
+            </span>
+          </a>
+          <a class="btn btn-outline" style="justify-content:flex-start; gap:0.65rem; padding:0.7rem 0.95rem;" href="mailto:info@angeln-ev-essen.de">
+            <span style="font-size:1.15rem;">✉</span>
+            <span style="display:flex; flex-direction:column; align-items:flex-start; line-height:1.25;">
+              <small style="color:var(--muted); font-size:0.74rem; font-weight:400;">E-Mail:</small>
+              <strong>info@angeln-ev-essen.de</strong>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Gewässer-Kurzübersicht inkl. Rhein -->
+      <div class="card" style="margin-top:1rem;">
+        <span class="eyebrow">Vereinsgewässer &amp; Erlaubnisscheine</span>
+        <h2 class="serif" style="font-size:1.15rem; margin-bottom:0.45rem;">Rhein (NRW-Strecke)</h2>
+        <p style="font-size:0.86rem; color:var(--muted); margin:0 0 0.6rem;">
+          Neben unseren Kanälen, Ems, Lippe und der Unteren Ruhr ist ab sofort auch der <strong>Rhein</strong> fest in der Gewässer- und Fangstatistik-Übersicht des Vereins hinterlegt.
         </p>
-        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center; font-size:0.84rem;">
-          <a class="btn btn-outline" style="padding:0.38rem 0.85rem; font-size:0.82rem;" href="mailto:info@angeln-ev-essen.de">✉ info@angeln-ev-essen.de</a>
-          <a class="btn btn-outline" style="padding:0.38rem 0.85rem; font-size:0.82rem;" href="tel:+49201670180">📞 0201 - 67 01 80</a>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; font-size:0.78rem; color:var(--muted);">
+          <span class="btn btn-outline" style="padding:0.25rem 0.65rem; pointer-events:none;">🌊 Rhein (NRW)</span>
+          <span class="btn btn-outline" style="padding:0.25rem 0.65rem; pointer-events:none;">Hauptfische: Zander, Hecht, Barsch, Rapfen, Barbe, Aal, Wels</span>
         </div>
       </div>
     </section>
@@ -522,6 +562,7 @@
                 <option>Lippe</option>
                 <option>Ems</option>
                 <option>Untere Ruhr</option>
+                <option>Rhein (NRW-Strecke)</option>
               </select>
             </div>
             <div class="field">
@@ -574,7 +615,7 @@
       <div id="mtab-gewaesser" class="hidden">
         <span class="eyebrow">Reviere</span>
         <h1 class="page-title">Vereinsgewässer</h1>
-        <p class="page-sub" style="margin-bottom:1.25rem;">Kanalstrecke, Lippe, Ems und Untere Ruhr mit Erlaubnisschein, Regeln &amp; Verboten.</p>
+        <p class="page-sub" style="margin-bottom:1.25rem;">Kanalstrecke, Lippe, Ems, Untere Ruhr und Rhein mit Erlaubnisschein, Regeln &amp; Verboten.</p>
         <div class="card" style="margin-bottom:1.25rem; border-color:rgba(224,108,117,0.4);">
           <span class="eyebrow" style="color:var(--danger);">Allgemeine Verbote &amp; Vorschriften (NRW / LFV Westfalen-Lippe)</span>
           <ul style="padding-left:1.2rem; font-size:0.88rem; color:var(--muted); display:grid; gap:0.25rem;">
@@ -615,7 +656,7 @@
         <div class="hero-cream" style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;">
           <div>
             <h2 class="serif" style="font-size:1.35rem;">Kontakt zum Vorstand</h2>
-            <p style="font-size:0.9rem; opacity:0.85;">Altstr. 53 · 45359 Essen · 0201 - 67 01 80</p>
+            <p style="font-size:0.9rem; opacity:0.85;">Altstraße 53 · 45359 Essen · 0201 - 67 01 80</p>
           </div>
           <button class="btn" style="background:#0c1618; color:#f2ede3;" onclick="openContactModal()">Nachricht schreiben</button>
         </div>
@@ -688,7 +729,7 @@
             <input type="hidden" id="m-id" />
             <h2 class="serif" id="member-form-title" style="font-size:1.25rem; margin-bottom:0.85rem;">Neues Mitglied anlegen</h2>
             <div class="grid grid-2">
-              <div class="field"><label>Mitglieds-Nr.</label><input class="input" id="m-nr" required placeholder="z. B. 1004" /></div>
+              <div class="field"><label>Mitglieds-Nr.</label><input class="input" id="m-nr" required placeholder="z. B. 1008" /></div>
               <div class="field">
                 <label>Status / Beitragsart</label>
                 <select class="select" id="m-status">
@@ -748,6 +789,7 @@
               <option>Lippe</option>
               <option>Ems</option>
               <option>Untere Ruhr</option>
+              <option>Rhein (NRW-Strecke)</option>
             </select>
             <button class="btn btn-outline" onclick="exportAdminStatsCsv()">CSV-Export</button>
             <button class="btn btn-primary" onclick="printAuthorityReport()">🖨 Behörden-PDF</button>
@@ -893,7 +935,7 @@
         <button class="btn-icon" onclick="closeContactModal()">✕</button>
       </div>
       <p style="font-size:0.88rem; color:var(--muted); margin-bottom:1rem;">
-        A.N.G.E.L.N. e.V. · Altstr. 53 · 45359 Essen · <a href="tel:+49201670180" style="color:var(--gold);">0201 - 67 01 80</a> · <a href="mailto:info@angeln-ev-essen.de" style="color:var(--gold);">info@angeln-ev-essen.de</a> · <a href="mailto:a.n.g.e.l.n.ev@gmx.de" style="color:var(--gold);">a.n.g.e.l.n.ev@gmx.de</a>
+        A.N.G.E.L.N. e.V. · Altstraße 53 · 45359 Essen · <a href="tel:+49201670180" style="color:var(--gold);">0201 - 67 01 80</a> · <a href="mailto:info@angeln-ev-essen.de" style="color:var(--gold);">info@angeln-ev-essen.de</a> · <a href="mailto:a.n.g.e.l.n.ev@gmx.de" style="color:var(--gold);">a.n.g.e.l.n.ev@gmx.de</a>
       </p>
       <form onsubmit="event.preventDefault(); closeContactModal(); showToast('Nachricht gesendet!');">
         <div class="field"><label>Name</label><input class="input" required /></div>
@@ -987,7 +1029,8 @@
         { id: 'w4', name: 'Datteln-Hamm-Kanal', type: 'Kanal', desc: 'Östlicher Kanalabschnitt mit vielen Hafenbecken und warmen Einleitungen.', permit: 'Kanalschein inkl. Lippe und 8 Seen – 30,00 €', rules: 'Hafenbereiche nur außerhalb der Betriebszeiten befischen.', species: 'Zander, Barsch, Karpfen, Weißfisch', bans: 'Betriebszeiten der Häfen beachten.' },
         { id: 'w5', name: 'Lippe', type: 'Fluss', desc: 'Kleiner Fluss mit kurvigen Abschnitten, Unterständen und guten Beständen an Döbel, Barsch und Hecht.', permit: 'Im Kanalschein enthalten', rules: 'Nicht in Naturschutzgebieten angeln; Ufer schonen.', species: 'Döbel, Barsch, Hecht, Barbe, Brassen', bans: 'Naturschutzgebiete sind tabu.' },
         { id: 'w6', name: 'Ems', type: 'Fluss', desc: 'Ruhig fließender Fluss mit breiten Ufern, ideal für Ansitz auf Brassen und Karpfen.', permit: 'Ems-Schein – 30,00 €', rules: 'Eigener Erlaubnisschein erforderlich.', species: 'Brassen, Karpfen, Hecht, Aal, Schleie', bans: 'Nur mit gültigem Ems-Schein.' },
-        { id: 'w7', name: 'Untere Ruhr', type: 'Fluss', desc: 'Von Kettwig Stauwehr über Mülheimer Gebiet bis zur Berliner Brücke in Duisburg. Abwechslungsreiche Strömung, Kiesbänke und Buhnen.', permit: 'Ruhr-Erlaubnisschein (Jahresschein)', rules: 'Besondere Streckengrenzen beachten.', species: 'Barsch, Zander, Hecht, Döbel, Barbe, Rotauge', bans: 'Schonbezirke und Wehrabstände einhalten.' }
+        { id: 'w7', name: 'Untere Ruhr', type: 'Fluss', desc: 'Von Kettwig Stauwehr über Mülheimer Gebiet bis zur Berliner Brücke in Duisburg. Abwechslungsreiche Strömung, Kiesbänke und Buhnen.', permit: 'Ruhr-Erlaubnisschein (Jahresschein)', rules: 'Besondere Streckengrenzen beachten.', species: 'Barsch, Zander, Hecht, Döbel, Barbe, Rotauge', bans: 'Schonbezirke und Wehrabstände einhalten.' },
+        { id: 'w8', name: 'Rhein (NRW-Strecke)', type: 'Fluss', desc: 'Großer Strom in NRW mit Buhnenfeldern, Strömungskanten und tiefen Rinnen.', permit: 'Rhein-Erlaubnisschein über den Verein erhältlich', rules: 'Aktuelle Schonzeiten, Mindestmaße und Wasserstände beachten.', species: 'Zander, Hecht, Barsch, Rapfen, Barbe, Aal, Wels, Friedfische', bans: 'Schifffahrtsregeln und Schonbezirke beachten.' }
       ],
       fish: [
         { id: 'f1', name: 'Aal', latin: 'Anguilla anguilla', cat: 'Raubfisch', size: '45 cm', avgSize: '45–100 cm', closed: '', tip: 'Grundmontage mit Tauwurm in der Dämmerung.', isProtected: false },
@@ -1004,13 +1047,11 @@
         { id: 'f12', name: 'Groppe', latin: 'Cottus gobio', cat: 'Grundfisch', size: '', avgSize: '10–15 cm', closed: '', tip: 'Geschützt – bitte zurücksetzen!', isProtected: true },
         { id: 'f13', name: 'Gründling', latin: 'Gobio gobio', cat: 'Grundfisch', size: '', avgSize: '10–16 cm', closed: '', tip: 'Feine Grundmontage.', isProtected: false },
         { id: 'f14', name: 'Güster', latin: 'Blicca bjoerkna', cat: 'Weißfisch', size: '', avgSize: '15–30 cm', closed: '', tip: 'Feine Posenmontage.', isProtected: false },
-        // Raubfische
         { id: 'f15', name: 'Hecht', latin: 'Esox lucius', cat: 'Raubfisch', size: '45 cm', avgSize: '50–120 cm', closed: '15.02.–30.04.', tip: 'Wobbler, Blinker, Gummifisch oder Köderfisch.', isProtected: false },
         { id: 'f16', name: 'Zander', latin: 'Sander lucioperca', cat: 'Raubfisch', size: '40 cm', avgSize: '45–85 cm', closed: '01.04.–31.05.', tip: 'Gummifisch an der Spundwand oder Steinpackung.', isProtected: false },
         { id: 'f17', name: 'Europäischer Wels (Waller)', latin: 'Silurus glanis', cat: 'Raubfisch', size: '', avgSize: '80–200 cm', closed: '', tip: 'Kräftiges Gerät; Tauwurmbündel oder Köderfisch.', isProtected: false },
         { id: 'f18', name: 'Rapfen', latin: 'Aspius aspius', cat: 'Raubfisch', size: '40 cm', avgSize: '45–80 cm', closed: '01.04.–31.05.', tip: 'Schnell geführte Oberflächenköder in der Strömung.', isProtected: false },
         { id: 'f19', name: 'Quappe (Rutte)', latin: 'Lota lota', cat: 'Raubfisch', size: '30 cm', avgSize: '30–60 cm', closed: '15.12.–28.02.', tip: 'Winterfisch – Grundmontage mit Wurm oder Fischfetzen.', isProtected: false },
-        // Salmoniden
         { id: 'f20', name: 'Regenbogenforelle', latin: 'Oncorhynchus mykiss', cat: 'Salmonide', size: '25 cm', avgSize: '25–50 cm', closed: '', tip: 'Eingebürgerte Art; Spinner, Blinker oder Pose.', isProtected: false },
         { id: 'f21', name: 'Meerforelle', latin: 'Salmo trutta trutta', cat: 'Salmonide', size: '40 cm', avgSize: '45–80 cm', closed: '20.10.–15.03.', tip: 'Wandernde Form; in NRW ganzjährig geschont/reguliert.', isProtected: true },
         { id: 'f22', name: 'Seeforelle', latin: 'Salmo trutta lacustris', cat: 'Salmonide', size: '50 cm', avgSize: '50–90 cm', closed: '20.10.–15.03.', tip: 'Geschützt bzw. strenge Schonregeln beachten.', isProtected: true },
@@ -1019,19 +1060,16 @@
         { id: 'f25', name: 'Äsche', latin: 'Thymallus thymallus', cat: 'Salmonide', size: '30 cm', avgSize: '30–50 cm', closed: '01.03.–30.04.', tip: 'Streng geschützt in vielen NRW-Abschnitten.', isProtected: true },
         { id: 'f26', name: 'Stint', latin: 'Osmerus eperlanus', cat: 'Salmonide', size: '', avgSize: '12–25 cm', closed: '', tip: 'Schwarmfisch der Küstengewässer & Unterläufe.', isProtected: false },
         { id: 'f27', name: 'Renke (Maräne)', latin: 'Coregonus spp.', cat: 'Salmonide', size: '30 cm', avgSize: '30–55 cm', closed: '01.11.–31.12.', tip: 'Hegene in tiefen Seen & Talsperren.', isProtected: false },
-        // Friedfische
         { id: 'f28', name: 'Karpfen', latin: 'Cyprinus carpio', cat: 'Friedfisch', size: '35 cm', avgSize: '40–90 cm', closed: '', tip: 'Grundmontage mit Boilie, Mais oder Tigernuss.', isProtected: false },
         { id: 'f29', name: 'Schleie', latin: 'Tinca tinca', cat: 'Friedfisch', size: '25 cm', avgSize: '25–50 cm', closed: '', tip: 'Posenmontage nahe Krautkanten mit Wurm/Mais.', isProtected: false },
         { id: 'f30', name: 'Rotauge (Plötze)', latin: 'Rutilus rutilus', cat: 'Friedfisch', size: '', avgSize: '15–35 cm', closed: '', tip: 'Feine Pose oder Feeder mit Made und Brot.', isProtected: false },
         { id: 'f31', name: 'Rotfeder', latin: 'Scardinius erythrophthalmus', cat: 'Friedfisch', size: '', avgSize: '15–35 cm', closed: '', tip: 'Flachwasser & Kraut; Brotflocke oder Made.', isProtected: false },
         { id: 'f32', name: 'Karausche', latin: 'Carassius carassius', cat: 'Friedfisch', size: '', avgSize: '15–35 cm', closed: '', tip: 'Bitte schonend behandeln – lokal selten!', isProtected: false },
         { id: 'f33', name: 'Laube (Ukelei)', latin: 'Alburnus alburnus', cat: 'Friedfisch', size: '', avgSize: '10–18 cm', closed: '', tip: 'Oberflächennaher Schwarmfisch.', isProtected: false },
-        // Wanderfische
         { id: 'f34', name: 'Atlantischer Lachs', latin: 'Salmo salar', cat: 'Wanderfisch', size: '', avgSize: '60–110 cm', closed: '', tip: 'Streng geschützt – sofort zurücksetzen!', isProtected: true },
         { id: 'f35', name: 'Maifisch', latin: 'Alosa alosa', cat: 'Wanderfisch', size: '', avgSize: '40–65 cm', closed: '', tip: 'Streng geschützt – sofort zurücksetzen!', isProtected: true },
         { id: 'f36', name: 'Meerneunauge', latin: 'Petromyzon marinus', cat: 'Wanderfisch', size: '', avgSize: '60–100 cm', closed: '', tip: 'Ganzjährig geschützt – sofort zurücksetzen!', isProtected: true },
         { id: 'f37', name: 'Flussneunauge', latin: 'Lampetra fluviatilis', cat: 'Wanderfisch', size: '', avgSize: '30–50 cm', closed: '', tip: 'Ganzjährig geschützt – sofort zurücksetzen!', isProtected: true },
-        // Meeresfische (Nord- und Ostsee)
         { id: 'f38', name: 'Dorsch (Kabeljau)', latin: 'Gadus morhua', cat: 'Meeresfisch', size: '38 cm', avgSize: '40–100 cm', closed: '', tip: 'Aktuelle Fangbeschränkungen/Entnahmeverbote in der Ostsee beachten.', isProtected: false },
         { id: 'f39', name: 'Hering', latin: 'Clupea harengus', cat: 'Meeresfisch', size: '', avgSize: '20–35 cm', closed: '', tip: 'Heringspaternoster in Küstennähe.', isProtected: false },
         { id: 'f40', name: 'Makrele', latin: 'Scomber scombrus', cat: 'Meeresfisch', size: '20 cm', avgSize: '25–45 cm', closed: '', tip: 'Schnell geführtes Paternoster oder Pilker.', isProtected: false },
@@ -1043,7 +1081,6 @@
         { id: 'f46', name: 'Sprotte', latin: 'Sprattus sprattus', cat: 'Meeresfisch', size: '', avgSize: '10–16 cm', closed: '', tip: 'Schwarmfisch der Nord- und Ostsee.', isProtected: false },
         { id: 'f47', name: 'Hornhecht', latin: 'Belone belone', cat: 'Meeresfisch', size: '', avgSize: '50–80 cm', closed: '', tip: 'Saison im Frühjahr (Rapsblüte); schmaler Blinker.', isProtected: false },
         { id: 'f48', name: 'Wolfsbarsch', latin: 'Dicentrarchus labrax', cat: 'Meeresfisch', size: '42 cm', avgSize: '42–80 cm', closed: '', tip: 'Nordsee-Fanglimits (Bag-Limit) beachten.', isProtected: false },
-        // Nachtrag NRW / Ruhr / Kanäle (kleine, seltene & gebietsfremde Arten)
         { id: 'f49', name: 'Nase', latin: 'Chondrostoma nasus', cat: 'Weißfisch', size: '30 cm', avgSize: '30–50 cm', closed: '01.03.–30.04.', tip: 'Strömungsliebender Schwarmfisch – Schonregeln beachten.', isProtected: true },
         { id: 'f50', name: 'Zährte', latin: 'Vimba vimba', cat: 'Weißfisch', size: '30 cm', avgSize: '25–45 cm', closed: '01.05.–30.06.', tip: 'Wandernder Karpfenfisch – bitte schonend zurücksetzen.', isProtected: true },
         { id: 'f51', name: 'Schneider', latin: 'Alburnoides bipunctatus', cat: 'Weißfisch', size: '', avgSize: '10–15 cm', closed: '', tip: 'Ganzjährig geschützt – sofort zurücksetzen!', isProtected: true },
@@ -1059,9 +1096,13 @@
       ],
       catches: [],
       members: [
-        { id: 'm1', nr: '1001', status: 'Vorstand / Admin', name: 'Volker Karsch', address: 'Altstr. 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '0201 - 67 01 80', dsgvo: true, approved: true, online: true },
-        { id: 'm2', nr: '1002', status: 'Aktiv (Erwachsener)', name: 'slochthowe', address: 'Essen', email: '', phone: '', dsgvo: true, approved: true, online: true },
-        { id: 'm3', nr: '1003', status: 'Aktiv (Erwachsener)', name: 'Max Mustermann', address: 'Essen', email: 'max@beispiel.de', phone: '', dsgvo: true, approved: false, online: false }
+        { id: 'm1', nr: '1001', status: 'Vorstand / Admin', name: 'Volker Karsch', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '0201 - 67 01 80', note: '1. Vorsitzender', dsgvo: true, approved: true, online: true },
+        { id: 'm2', nr: '1002', status: 'Vorstand / Admin', name: 'Dr. Gerrit Schwiertz', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Stellv. Vorstand', dsgvo: true, approved: true, online: false },
+        { id: 'm3', nr: '1003', status: 'Vorstand / Admin', name: 'Martina Karsch', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Geschäftsführung', dsgvo: true, approved: true, online: false },
+        { id: 'm4', nr: '1004', status: 'Vorstand / Admin', name: 'Alexandra Schulte-Schwiertz', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Schriftführerin', dsgvo: true, approved: true, online: false },
+        { id: 'm5', nr: '1005', status: 'Vorstand / Admin', name: 'Bernd Schurna', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Jugendwart', dsgvo: true, approved: true, online: false },
+        { id: 'm6', nr: '1006', status: 'Vorstand / Admin', name: 'Markus Rau', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Gewässerwart', dsgvo: true, approved: true, online: false },
+        { id: 'm7', nr: '1007', status: 'Vorstand / Admin', name: 'Stephan Gohlisch', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Administrator', dsgvo: true, approved: true, online: true }
       ]
     };
 
@@ -1073,7 +1114,7 @@
       fbYear: 2026,
       statYear: 2026,
       fishCat: 'Alle',
-      session: null, // { role: 'member' | 'admin', user: string, name: string }
+      session: null,
       pendingArea: null,
       data: loadData()
     };
@@ -1221,10 +1262,10 @@
       const body = document.getElementById('doc-modal-body');
       if (doc === 'satzung') {
         title.textContent = 'Satzung des Vereins';
-        body.innerHTML = `<p>A.N.G.E.L.N. e.V. Essen · Vereinsregister Nr. 4033 (Amtsgericht Essen) · Altstr. 53, 45359 Essen.</p><p>Die vollständige Satzung liegt in der Geschäftsstelle aus und kann unter <a href="mailto:info@angeln-ev-essen.de" style="color:var(--gold);">info@angeln-ev-essen.de</a> angefordert werden.</p>`;
+        body.innerHTML = `<p>A.N.G.E.L.N. e.V. Essen · Vereinsregister Nr. 4033 (Amtsgericht Essen) · Altstraße 53, 45359 Essen.</p><p>Die vollständige Satzung liegt in der Geschäftsstelle aus und kann unter <a href="mailto:info@angeln-ev-essen.de" style="color:var(--gold);">info@angeln-ev-essen.de</a> angefordert werden.</p>`;
       } else if (doc === 'dsgvo') {
         title.textContent = 'Information zur DSGVO';
-        body.innerHTML = `<p>Erhobene Daten nach Art. 6 (1) lit. b DSGVO: Vor-/Nachname, Anschrift, Geburtsdatum, Ein-/Austrittsdatum, Beitragsart, Fischereiprüfung, Bild-/Videodaten, E-Mail, Telefon, Zahlungsverkehrsdaten, Angelscheinbestellungen, Lehrgangsmeldungen.</p><p><strong>Kontakt:</strong> Altstr. 53, 45359 Essen · Tel. <a href="tel:+49201670180" style="color:var(--gold);">0201 / 670180</a> · Mail: <a href="mailto:a.n.g.e.l.n.ev@gmx.de" style="color:var(--gold);">a.n.g.e.l.n.ev@gmx.de</a> · Sparkasse Essen · IBAN: DE92 3605 0105 0005 305495</p><a class="btn btn-outline" href="https://cdn.website-editor.net/3f0a4e0feb7f4c6b85acbf12d1c245a3/files/uploaded/Info%2520DSGVO.pdf" target="_blank" rel="noopener">Original-PDF öffnen &amp; herunterladen ↗</a>`;
+        body.innerHTML = `<p>Erhobene Daten nach Art. 6 (1) lit. b DSGVO: Vor-/Nachname, Anschrift, Geburtsdatum, Ein-/Austrittsdatum, Beitragsart, Fischereiprüfung, Bild-/Videodaten, E-Mail, Telefon, Zahlungsverkehrsdaten, Angelscheinbestellungen, Lehrgangsmeldungen.</p><p><strong>Kontakt:</strong> Altstraße 53, 45359 Essen · Tel. <a href="tel:+49201670180" style="color:var(--gold);">0201 / 670180</a> · Mail: <a href="mailto:a.n.g.e.l.n.ev@gmx.de" style="color:var(--gold);">a.n.g.e.l.n.ev@gmx.de</a> · Sparkasse Essen · IBAN: DE92 3605 0105 0005 305495</p><a class="btn btn-outline" href="https://cdn.website-editor.net/3f0a4e0feb7f4c6b85acbf12d1c245a3/files/uploaded/Info%2520DSGVO.pdf" target="_blank" rel="noopener">Original-PDF öffnen &amp; herunterladen ↗</a>`;
       } else {
         title.textContent = 'Fischereilehrgänge 2027';
         body.innerHTML = `<p><strong>Gebühren (inkl. Arbeitsmaterial):</strong><br>• Erwachsene: 70,00 €<br>• Jugendliche (13–18 J.): 50,00 €<br>• Prüfungsgebühr: 50,00 €</p><p><strong>Kontakt:</strong> Geschäftsstelle <a href="tel:+49201670180" style="color:var(--gold);">0201 - 67 01 80</a> · Lehrgangsleiter <a href="tel:+491772218517" style="color:var(--gold);">0177 - 22 18 517</a></p>`;
@@ -1282,6 +1323,12 @@
       document.getElementById('start-announcements-list').innerHTML = annHtml;
       const pubAnn = document.getElementById('public-announcements-list');
       if (pubAnn) pubAnn.innerHTML = annHtml;
+
+      const waterPills = document.getElementById('start-water-pills');
+      if (waterPills) {
+        waterPills.innerHTML = state.data.waters.map(w => `
+          <button class="pill-btn" onclick="setMemberTab('gewaesser')">${esc(w.name)}</button>`).join('');
+      }
 
       renderFangbuch();
       renderFish();
@@ -1445,7 +1492,7 @@
         <button class="pill-btn ${state.statYear === y ? 'active' : ''}" onclick="state.statYear=${y}; renderStats();">${y}</button>`).join('');
       const list = state.data.catches.filter(c => c.year === state.statYear);
       const card = document.getElementById('stat-report-card');
-      const header = `<span class="eyebrow">A.N.G.E.L.N. e.V. · Essen</span><h2 class="serif" style="font-size:1.55rem;">Fangstatistik ${state.statYear}</h2><div style="font-size:0.82rem; color:var(--muted); padding-bottom:1rem; border-bottom:1px solid var(--border); margin-bottom:1rem;">slochthowe · Stand 18.12.2026</div>`;
+      const header = `<span class="eyebrow">A.N.G.E.L.N. e.V. · Essen</span><h2 class="serif" style="font-size:1.55rem;">Fangstatistik ${state.statYear}</h2><div style="font-size:0.82rem; color:var(--muted); padding-bottom:1rem; border-bottom:1px solid var(--border); margin-bottom:1rem;">Stand 18.12.2026</div>`;
       if (!list.length) {
         card.innerHTML = header + `<div style="text-align:center; padding:2.5rem 1rem; color:var(--muted);">Für ${state.statYear} sind keine Fänge erfasst.</div>`;
         return;
@@ -1529,7 +1576,7 @@
           <div>
             <span class="eyebrow">Offizielle Vereinsmeldung · Fischereibehörde</span>
             <h3 class="serif" style="font-size:1.4rem;">A.N.G.E.L.N. e.V. Essen — Jahresfangstatistik ${state.statYear}</h3>
-            <div style="font-size:0.82rem; color:var(--muted);">Vereinsregister Nr. 4033 (AG Essen) · Altstr. 53, 45359 Essen · Gewässer: ${esc(waterFilter === 'ALL' ? 'Alle Vereinsgewässer' : waterFilter)}</div>
+            <div style="font-size:0.82rem; color:var(--muted);">Vereinsregister Nr. 4033 (AG Essen) · Altstraße 53, 45359 Essen · Gewässer: ${esc(waterFilter === 'ALL' ? 'Alle Vereinsgewässer' : waterFilter)}</div>
           </div>
           <div style="font-size:0.82rem; color:var(--muted); text-align:right;">
             <div>Stand: 18.12.2026</div>
@@ -1678,6 +1725,7 @@
             <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.2rem;">
               <strong>${esc(m.name)}</strong>
               <span class="badge">Nr. ${esc(m.nr)}</span>
+              ${m.note ? `<span class="badge badge-gold">${esc(m.note)}</span>` : ''}
               ${m.online ? '<span class="badge badge-success">● Online</span>' : ''}
               <span class="badge ${isApproved ? 'badge-success' : 'badge-gold'}">${isApproved ? 'Freigegeben' : 'Wartet'}</span>
               <span class="badge ${m.leave ? 'badge-danger' : 'badge-gold'}">${esc(m.leave ? 'Ausgetreten' : m.status)}</span>
