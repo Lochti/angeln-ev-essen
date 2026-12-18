@@ -1186,6 +1186,21 @@
     }
 
     function toggleTheme() {
+      document.body.classList.remove('night-water-mode');
+      document.getElementById('btn-night-water').classList.remove('active');
+      document.body.classList.toggle('light-mode');
+    }
+
+    function toggleNightWaterMode() {
+      document.body.classList.remove('light-mode');
+      const active = document.body.classList.toggle('night-water-mode');
+      document.getElementById('btn-night-water').classList.toggle('active', active);
+      showToast(active ? 'Nachtmodus am Wasser aktiviert' : 'Nachtmodus deaktiviert');
+    }
+
+    function openContactModal() { document.getElementById('contact-modal').classList.remove('hidden'); }
+    function closeContactModal() { document.getElementById('contact-modal').classList.add('hidden'); }
+
     function updateAuthUI() {
       const badge = document.getElementById('auth-user-badge');
       const authBtn = document.getElementById('btn-auth');
@@ -1263,20 +1278,6 @@
       state.pendingArea = null;
       setArea(target);
       showToast(`Angemeldet als ${state.session.name}!`);
-    }
-        state.session = { role: 'member', user, name: 'Mitglied' };
-      } else {
-        err.textContent = 'Zugangsdaten ungültig. Bitte erneut versuchen.';
-        err.classList.remove('hidden');
-        return;
-      }
-      document.getElementById('btn-auth').textContent = 'Abmelden';
-      document.getElementById('login-pass').value = '';
-      closeLoginModal();
-      const target = state.pendingArea || (state.session.role === 'member' ? 'member' : 'admin');
-      state.pendingArea = null;
-      setArea(target);
-      showToast(`Willkommen (${state.session.name})!`);
     }
 
     function closeDocModal() { document.getElementById('doc-modal').classList.add('hidden'); }
