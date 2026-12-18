@@ -430,6 +430,19 @@
           <a class="pill-btn" href="https://www.foreca.de/" target="_blank" rel="noopener">Foreca Wetter ↗</a>
         </div>
       </div>
+
+      <!-- Administrator & Technischer Kontakt -->
+      <div class="card" style="margin-top:1rem;">
+        <span class="eyebrow">Administration &amp; Technik</span>
+        <h2 class="serif" style="font-size:1.15rem; margin-bottom:0.35rem;">Administrator der Homepage</h2>
+        <p style="font-size:0.88rem; color:var(--muted); margin-bottom:0.5rem;">
+          Verantwortlich für Pflege, Mitgliederfreigaben, Zugänge und technische Betreuung dieser Vereins-App im Auftrag von <strong>A.N.G.E.L.N. e.V. Essen</strong> (1. Vors. Volker Karsch · 2. Vors. Karsten Verl).
+        </p>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center; font-size:0.84rem;">
+          <a class="btn btn-outline" style="padding:0.38rem 0.85rem; font-size:0.82rem;" href="mailto:info@angeln-ev-essen.de">✉ info@angeln-ev-essen.de</a>
+          <a class="btn btn-outline" style="padding:0.38rem 0.85rem; font-size:0.82rem;" href="tel:+49201670180">📞 0201 - 67 01 80</a>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== 2. MITGLIEDERBEREICH ==================== -->
@@ -906,12 +919,7 @@
         <div id="login-error" class="hidden" style="color:var(--danger); font-size:0.82rem; margin-bottom:0.75rem;"></div>
         <button type="submit" class="btn btn-primary" style="width:100%;">Sicher anmelden</button>
       </form>
-      <div style="margin-top:0.9rem; padding-top:0.75rem; border-top:1px solid var(--border); font-size:0.78rem; color:var(--muted);">
-        <strong>Demo-Zugänge zum Testen:</strong><br>
-        Mitglied: <code>1002</code> / Passwort: <code>mitglied2026</code><br>
-        Vorstand/Admin: <code>admin</code> / Passwort: <code>vorstand2026</code>
-      </div>
-      <div style="margin-top:0.6rem; font-size:0.75rem; color:var(--muted);">
+      <div style="margin-top:0.85rem; padding-top:0.7rem; border-top:1px solid var(--border); font-size:0.75rem; color:var(--muted);">
         🔒 Datenschutz gemäß Art. 6 Abs. 1 lit. b DSGVO · <a href="javascript:void(0)" onclick="closeLoginModal(); openDocModal('dsgvo');" style="color:var(--gold);">DSGVO-Info ansehen</a>
       </div>
     </div>
@@ -933,6 +941,17 @@
           <a class="btn btn-outline" id="msg-mailto-link" href="#">Per E-Mail öffnen ↗</a>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Dokument-Modal (Satzung, DSGVO, Lehrgänge) -->
+  <div class="modal-backdrop hidden" id="doc-modal" onclick="if(event.target===this) closeDocModal()">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h2 class="serif" id="doc-modal-title">Dokument</h2>
+        <button class="btn-icon" onclick="closeDocModal()">✕</button>
+      </div>
+      <div id="doc-modal-body" style="display:grid; gap:0.75rem; font-size:0.9rem; color:var(--muted);"></div>
     </div>
   </div>
 
