@@ -440,21 +440,10 @@
       <div class="card" style="margin-top:1rem;">
         <span class="eyebrow">Kontakt, Vorstand &amp; Administration</span>
         <h2 class="serif" style="font-size:1.25rem; margin-bottom:0.65rem;">A.N.G.E.L.N. e.V. Essen — Ansprechpartner</h2>
-        <div class="contact-grid">
-          <div><strong>Geschäftsstelle:</strong> Altstraße 53, 45359 Essen</div>
-          <div><strong>Vereinsregister:</strong> Nummer 4033 – Amtsgericht Essen</div>
-          <div><strong>Vorstand:</strong> Volker Karsch</div>
-          <div><strong>Steuernummer:</strong> 110/5719/033-0</div>
-          <div><strong>Stellv. Vorstand:</strong> Dr. Gerrit Schwiertz</div>
-          <div><strong>Administrator:</strong> Stephan Gohlisch</div>
-          <div><strong>Geschäftsführung:</strong> Martina Karsch</div>
-          <div><strong>Jugendwart:</strong> Bernd Schurna</div>
-          <div><strong>Schriftführerin:</strong> Alexandra Schulte-Schwiertz</div>
-          <div><strong>Gewässerwart:</strong> Markus Rau</div>
-        </div>
+        <div class="contact-grid" id="public-contacts-grid"></div>
         <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center; font-size:0.84rem; padding-top:0.65rem; border-top:1px solid var(--border);">
-          <a class="btn btn-outline" style="padding:0.38rem 0.85rem; font-size:0.82rem;" href="tel:+49201670180">📞 0201 - 67 01 80</a>
-          <a class="btn btn-outline" style="padding:0.38rem 0.85rem; font-size:0.82rem;" href="mailto:info@angeln-ev-essen.de">✉ info@angeln-ev-essen.de</a>
+          <a class="btn btn-outline" id="public-phone-link" style="padding:0.38rem 0.85rem; font-size:0.82rem;" href="tel:+49201670180">📞 0201 - 67 01 80</a>
+          <a class="btn btn-outline" id="public-email-link" style="padding:0.38rem 0.85rem; font-size:0.82rem;" href="mailto:info@angeln-ev-essen.de">✉ info@angeln-ev-essen.de</a>
         </div>
       </div>
     </section>
@@ -694,6 +683,35 @@
         <div class="card"><div class="kpi-label">Aktive Mitglieder</div><div class="kpi-value" id="adm-kpi-active">0</div></div>
         <div class="card"><div class="kpi-label">Jugendgruppe</div><div class="kpi-value" id="adm-kpi-youth">0</div></div>
         <div class="card"><div class="kpi-label">DSGVO-Status</div><div class="kpi-value" id="adm-kpi-dsgvo">0 / 0</div></div>
+      </div>
+
+      <!-- Für Administrator & Vorstand: Startseiten-Ansprechpartner aus Mitgliederliste zuordnen -->
+      <div class="card hidden" id="admin-homepage-contacts-card" style="margin-bottom:1.5rem; border-color:rgba(212,163,89,0.5);">
+        <span class="eyebrow">Administrator &amp; Vorstand · Startseite-Synchronisation</span>
+        <h2 class="serif" style="font-size:1.25rem; margin-bottom:0.35rem;">Ansprechpartner auf der Startseite zuordnen</h2>
+        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:0.85rem;">
+          Wähle für jede Funktion ein Mitglied aus der Mitgliederliste aus. Änderungen aktualisieren den Block „Kontakt, Vorstand &amp; Administration“ auf der Startseite sofort automatisch.
+        </p>
+        <form id="form-homepage-contacts" onsubmit="saveHomepageContacts(event)">
+          <div class="grid grid-2">
+            <div class="field"><label>Geschäftsstelle (Adresse)</label><input class="input" id="hc-office" required /></div>
+            <div class="field"><label>Vereinsregister</label><input class="input" id="hc-register" required /></div>
+            <div class="field"><label>Steuernummer</label><input class="input" id="hc-tax" required /></div>
+            <div class="field"><label>Telefon (Anzeige &amp; Link)</label><input class="input" id="hc-phone" required /></div>
+            <div class="field"><label>E-Mail (Anzeige &amp; Link)</label><input class="input" type="email" id="hc-email" required /></div>
+            <div class="field"><label>Vorstand</label><select class="select" id="hc-board"></select></div>
+            <div class="field"><label>Stellv. Vorstand</label><select class="select" id="hc-vice"></select></div>
+            <div class="field"><label>Geschäftsführung</label><select class="select" id="hc-mgmt"></select></div>
+            <div class="field"><label>Schriftführerin</label><select class="select" id="hc-sec"></select></div>
+            <div class="field"><label>Administrator</label><select class="select" id="hc-admin"></select></div>
+            <div class="field"><label>Jugendwart</label><select class="select" id="hc-youth"></select></div>
+            <div class="field"><label>Gewässerwart</label><select class="select" id="hc-water"></select></div>
+          </div>
+          <div style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary">Startseite automatisch aktualisieren</button>
+            <span style="font-size:0.8rem; color:var(--muted);">Sichtbar &amp; bearbeitbar für Administrator und Vorstand.</span>
+          </div>
+        </form>
       </div>
 
       <!-- Admin Tab: Mitglieder verwalten -->
@@ -1089,7 +1107,21 @@
         { id: 'm5', nr: '1005', status: 'Mitglied (Aktiv)', role: 'water_editor', canEditSite: false, canEditWaters: true, name: 'Bernd Schurna', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Jugendwart (Gewässer-Rechte)', dsgvo: true, approved: true, online: false },
         { id: 'm6', nr: '1006', status: 'Mitglied (Aktiv)', role: 'water_editor', canEditSite: false, canEditWaters: true, name: 'Markus Rau', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Gewässerwart (Gewässer-Rechte)', dsgvo: true, approved: true, online: false },
         { id: 'm7', nr: '1007', status: 'Administrator', role: 'board_admin', canEditSite: true, canEditWaters: true, name: 'Stephan Gohlisch', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Administrator', dsgvo: true, approved: true, online: true }
-      ]
+      ],
+      homepageContacts: {
+        office: 'Altstraße 53, 45359 Essen',
+        register: 'Nummer 4033 – Amtsgericht Essen',
+        tax: '110/5719/033-0',
+        phone: '0201 - 67 01 80',
+        email: 'info@angeln-ev-essen.de',
+        boardMemberId: 'm1',
+        viceBoardMemberId: 'm2',
+        managementMemberId: 'm3',
+        secretaryMemberId: 'm4',
+        adminMemberId: 'm7',
+        youthWardenMemberId: 'm5',
+        waterWardenMemberId: 'm6'
+      }
     };
 
     const state = {
@@ -1110,7 +1142,11 @@
         const raw = localStorage.getItem(STORE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          return { ...DEFAULT_DATA, ...parsed };
+          return {
+            ...DEFAULT_DATA,
+            ...parsed,
+            homepageContacts: { ...DEFAULT_DATA.homepageContacts, ...(parsed.homepageContacts || {}) }
+          };
         }
       } catch (err) {}
       return JSON.parse(JSON.stringify(DEFAULT_DATA));
@@ -1254,7 +1290,8 @@
       );
       if (isBoardAdmin) {
         const displayName = matchedMember ? matchedMember.name : (user === '1002' ? 'Dr. Gerrit Schwiertz' : user === '1003' ? 'Martina Karsch' : user === '1007' ? 'Stephan Gohlisch' : 'Volker Karsch');
-        state.session = { role: 'admin', user, name: displayName };
+        const isSiteAdmin = user === 'admin' || user === '1007' || (matchedMember && matchedMember.status === 'Administrator');
+        state.session = { role: 'admin', isSiteAdmin, user, name: displayName };
       } else if (isWaterEditor) {
         const displayName = matchedMember ? matchedMember.name : (user === '1005' || user === 'bernd' ? 'Bernd Schurna' : 'Markus Rau');
         state.session = { role: 'water_editor', user, name: displayName };
@@ -1537,6 +1574,7 @@
 
     function renderAllAdmin() {
       renderAdminMembers();
+      renderHomepageContactsAdmin();
       renderAdminStats();
       document.getElementById('admin-ann-list').innerHTML = state.data.announcements.map(a => `
         <div style="display:flex; justify-content:space-between; gap:0.75rem; padding:0.75rem; background:var(--bg-elev); border:1px solid var(--border); border-radius:10px;">
@@ -1848,6 +1886,102 @@
       saveData(); resetMemberForm(); renderAdminMembers();
     }
 
+    function getMemberNameById(id, fallback) {
+      const m = (state.data.members || []).find(x => x.id === id);
+      return m ? m.name : fallback;
+    }
+
+    function renderPublicContacts() {
+      const grid = document.getElementById('public-contacts-grid');
+      if (!grid) return;
+      const hc = { ...DEFAULT_DATA.homepageContacts, ...(state.data.homepageContacts || {}) };
+      const rows = [
+        ['Geschäftsstelle', hc.office],
+        ['Vereinsregister', hc.register],
+        ['Vorstand', getMemberNameById(hc.boardMemberId, 'Volker Karsch')],
+        ['Steuernummer', hc.tax],
+        ['Stellv. Vorstand', getMemberNameById(hc.viceBoardMemberId, 'Dr. Gerrit Schwiertz')],
+        ['Administrator', getMemberNameById(hc.adminMemberId, 'Stephan Gohlisch')],
+        ['Geschäftsführung', getMemberNameById(hc.managementMemberId, 'Martina Karsch')],
+        ['Jugendwart', getMemberNameById(hc.youthWardenMemberId, 'Bernd Schurna')],
+        ['Schriftführerin', getMemberNameById(hc.secretaryMemberId, 'Alexandra Schulte-Schwiertz')],
+        ['Gewässerwart', getMemberNameById(hc.waterWardenMemberId, 'Markus Rau')]
+      ];
+      grid.innerHTML = rows.map(([label, val]) => `<div><strong>${esc(label)}:</strong> ${esc(val)}</div>`).join('');
+
+      const phoneLink = document.getElementById('public-phone-link');
+      if (phoneLink) {
+        const cleanTel = String(hc.phone || '').replace(/[^\d+]/g, '');
+        phoneLink.href = cleanTel ? `tel:${cleanTel}` : 'tel:+49201670180';
+        phoneLink.textContent = `📞 ${hc.phone || '0201 - 67 01 80'}`;
+      }
+      const emailLink = document.getElementById('public-email-link');
+      if (emailLink) {
+        emailLink.href = `mailto:${hc.email || 'info@angeln-ev-essen.de'}`;
+        emailLink.textContent = `✉ ${hc.email || 'info@angeln-ev-essen.de'}`;
+      }
+    }
+
+    function renderHomepageContactsAdmin() {
+      const card = document.getElementById('admin-homepage-contacts-card');
+      if (!card) return;
+      const canEditContacts = !!(state.session && state.session.role === 'admin');
+      card.classList.toggle('hidden', !canEditContacts);
+      if (!canEditContacts) return;
+
+      const hc = { ...DEFAULT_DATA.homepageContacts, ...(state.data.homepageContacts || {}) };
+      const members = state.data.members || [];
+      const optionsHtml = members.map(m => `<option value="${esc(m.id)}">${esc(m.name)} (Nr. ${esc(m.nr)})</option>`).join('');
+
+      const fields = [
+        ['hc-board', hc.boardMemberId],
+        ['hc-vice', hc.viceBoardMemberId],
+        ['hc-mgmt', hc.managementMemberId],
+        ['hc-sec', hc.secretaryMemberId],
+        ['hc-admin', hc.adminMemberId],
+        ['hc-youth', hc.youthWardenMemberId],
+        ['hc-water', hc.waterWardenMemberId]
+      ];
+      fields.forEach(([id, val]) => {
+        const sel = document.getElementById(id);
+        if (sel) {
+          sel.innerHTML = optionsHtml;
+          if (val && members.some(m => m.id === val)) sel.value = val;
+        }
+      });
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+      setVal('hc-office', hc.office);
+      setVal('hc-register', hc.register);
+      setVal('hc-tax', hc.tax);
+      setVal('hc-phone', hc.phone);
+      setVal('hc-email', hc.email);
+    }
+
+    function saveHomepageContacts(e) {
+      e.preventDefault();
+      if (!state.session || state.session.role !== 'admin') {
+        showToast('Nur Administrator und Vorstand dürfen die Startseiten-Ansprechpartner ändern.');
+        return;
+      }
+      state.data.homepageContacts = {
+        office: (document.getElementById('hc-office').value || '').trim() || DEFAULT_DATA.homepageContacts.office,
+        register: (document.getElementById('hc-register').value || '').trim() || DEFAULT_DATA.homepageContacts.register,
+        tax: (document.getElementById('hc-tax').value || '').trim() || DEFAULT_DATA.homepageContacts.tax,
+        phone: (document.getElementById('hc-phone').value || '').trim() || DEFAULT_DATA.homepageContacts.phone,
+        email: (document.getElementById('hc-email').value || '').trim() || DEFAULT_DATA.homepageContacts.email,
+        boardMemberId: document.getElementById('hc-board').value,
+        viceBoardMemberId: document.getElementById('hc-vice').value,
+        managementMemberId: document.getElementById('hc-mgmt').value,
+        secretaryMemberId: document.getElementById('hc-sec').value,
+        adminMemberId: document.getElementById('hc-admin').value,
+        youthWardenMemberId: document.getElementById('hc-youth').value,
+        waterWardenMemberId: document.getElementById('hc-water').value
+      };
+      saveData();
+      renderPublicContacts();
+      showToast('Startseiten-Ansprechpartner automatisch aktualisiert!');
+    }
+
     function editMember(id) {
       const m = state.data.members.find(x => x.id === id);
       if (!m) return;
@@ -1986,6 +2120,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       updateAuthUI();
+      renderPublicContacts();
       renderAllMember();
       renderAllAdmin();
     });
