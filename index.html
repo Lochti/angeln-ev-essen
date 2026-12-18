@@ -308,6 +308,7 @@
       </nav>
 
       <div class="topbar-actions">
+        <span class="badge badge-gold hidden" id="auth-user-badge">Angemeldet als —</span>
         <button class="btn-icon" id="btn-night-water" onclick="toggleNightWaterMode()" title="Nachtmodus am Wasser">🌙 Nacht</button>
         <button class="btn-icon" id="btn-theme" onclick="toggleTheme()" title="Hell / Dunkel">☀</button>
         <button class="btn btn-outline" id="btn-auth" style="padding:0.4rem 0.85rem; font-size:0.82rem;" onclick="handleAuthButton()">Login</button>
@@ -1185,25 +1186,25 @@
     }
 
     function toggleTheme() {
-      document.body.classList.remove('night-water-mode');
-      document.getElementById('btn-night-water').classList.remove('active');
-      document.body.classList.toggle('light-mode');
+    function updateAuthUI() {
+      const badge = document.getElementById('auth-user-badge');
+      const authBtn = document.getElementById('btn-auth');
+      if (!badge || !authBtn) return;
+      if (state.session) {
+        badge.textContent = `Angemeldet als ${state.session.name}`;
+        badge.classList.remove('hidden');
+        authBtn.textContent = 'Abmelden';
+      } else {
+        badge.textContent = 'Angemeldet als —';
+        badge.classList.add('hidden');
+        authBtn.textContent = 'Login';
+      }
     }
-
-    function toggleNightWaterMode() {
-      document.body.classList.remove('light-mode');
-      const active = document.body.classList.toggle('night-water-mode');
-      document.getElementById('btn-night-water').classList.toggle('active', active);
-      showToast(active ? 'Nachtmodus am Wasser aktiviert' : 'Nachtmodus deaktiviert');
-    }
-
-    function openContactModal() { document.getElementById('contact-modal').classList.remove('hidden'); }
-    function closeContactModal() { document.getElementById('contact-modal').classList.add('hidden'); }
 
     function handleAuthButton() {
       if (state.session) {
         state.session = null;
-        document.getElementById('btn-auth').textContent = 'Login';
+        updateAuthUI();
         setArea('public');
         showToast('Erfolgreich abgemeldet.');
       } else {
@@ -1233,16 +1234,36 @@
       const isBoardAdmin = (user === 'admin' || user === '1001' || user === '1002' || user === '1003' || user === '1007' || user === 'info@angeln-ev-essen.de') && pass === 'vorstand2026';
       const isWaterEditor = (user === '1005' || user === '1006' || user === 'bernd' || user === 'markus') && pass === 'gewaesser2026';
       const isMember = (user === '1004' || user === 'slochthowe' || user === 'max@beispiel.de') && pass === 'mitglied2026';
+      const matchedMember = (state.data.members || []).find(m =>
+        (m.nr && m.nr.toLowerCase() === user) || (m.email && m.email.toLowerCase() === user)
+      );
       if (isBoardAdmin) {
-        state.session = { role: 'admin', user, name: 'Vorstand / Admin' };
+        const displayName = matchedMember ? matchedMember.name : (user === '1002' ? 'Dr. Gerrit Schwiertz' : user === '1003' ? 'Martina Karsch' : user === '1007' ? 'Stephan Gohlisch' : 'Volker Karsch');
+        state.session = { role: 'admin', user, name: displayName };
       } else if (isWaterEditor) {
-        state.session = { role: 'water_editor', user, name: 'Gewässer-Verwaltung' };
+        const displayName = matchedMember ? matchedMember.name : (user === '1005' || user === 'bernd' ? 'Bernd Schurna' : 'Markus Rau');
+        state.session = { role: 'water_editor', user, name: displayName };
       } else if (isMember) {
         if (state.pendingArea === 'admin') {
           err.textContent = 'Kein Zugriff: Homepage nur durch Vorstand/Admin, Gewässer nur durch Markus Rau & Bernd Schurna.';
           err.classList.remove('hidden');
           return;
         }
+        const displayName = matchedMember ? matchedMember.name : 'Mitglied';
+        state.session = { role: 'member', user, name: displayName };
+      } else {
+        err.textContent = 'Zugangsdaten ungültig. Bitte erneut versuchen.';
+        err.classList.remove('hidden');
+        return;
+      }
+      updateAuthUI();
+      document.getElementById('login-pass').value = '';
+      closeLoginModal();
+      const target = state.pendingArea || (state.session.role === 'member' ? 'member' : 'admin');
+      state.pendingArea = null;
+      setArea(target);
+      showToast(`Angemeldet als ${state.session.name}!`);
+    }
         state.session = { role: 'member', user, name: 'Mitglied' };
       } else {
         err.textContent = 'Zugangsdaten ungültig. Bitte erneut versuchen.';
@@ -1963,6 +1984,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      updateAuthUI();
       renderAllMember();
       renderAllAdmin();
     });
