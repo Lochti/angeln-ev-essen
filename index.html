@@ -706,11 +706,14 @@
               <div class="field">
                 <label>Status / Beitragsart</label>
                 <select class="select" id="m-status">
-                  <option>Aktiv (Erwachsener)</option>
+                  <option>Mitglied (Aktiv)</option>
                   <option>Jugendgruppe</option>
-                  <option>Passiv</option>
+                  <option>Passives Mitglied</option>
                   <option>Ehrenmitglied</option>
-                  <option>Vorstand / Admin</option>
+                  <option>Vorstand</option>
+                  <option>Geschäftsführung</option>
+                  <option>Schriftführung</option>
+                  <option>Administrator</option>
                 </select>
               </div>
               <div class="field"><label>Vor- &amp; Nachname</label><input class="input" id="m-name" required /></div>
@@ -1078,13 +1081,13 @@
       ],
       catches: [],
       members: [
-        { id: 'm1', nr: '1001', status: 'Vorstand / Admin', role: 'board_admin', canEditSite: true, canEditWaters: true, name: 'Volker Karsch', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '0201 - 67 01 80', note: '1. Vorsitzender', dsgvo: true, approved: true, online: true },
-        { id: 'm2', nr: '1002', status: 'Vorstand / Admin', role: 'board_admin', canEditSite: true, canEditWaters: true, name: 'Dr. Gerrit Schwiertz', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Stellv. Vorstand', dsgvo: true, approved: true, online: false },
-        { id: 'm3', nr: '1003', status: 'Vorstand / Admin', role: 'board_admin', canEditSite: true, canEditWaters: true, name: 'Martina Karsch', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Geschäftsführung', dsgvo: true, approved: true, online: false },
-        { id: 'm4', nr: '1004', status: 'Aktiv (Erwachsener)', role: 'member', canEditSite: false, canEditWaters: false, name: 'Alexandra Schulte-Schwiertz', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Schriftführerin', dsgvo: true, approved: true, online: false },
-        { id: 'm5', nr: '1005', status: 'Vorstand / Admin', role: 'water_editor', canEditSite: false, canEditWaters: true, name: 'Bernd Schurna', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Jugendwart (Gewässer-Rechte)', dsgvo: true, approved: true, online: false },
-        { id: 'm6', nr: '1006', status: 'Vorstand / Admin', role: 'water_editor', canEditSite: false, canEditWaters: true, name: 'Markus Rau', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Gewässerwart (Gewässer-Rechte)', dsgvo: true, approved: true, online: false },
-        { id: 'm7', nr: '1007', status: 'Vorstand / Admin', role: 'board_admin', canEditSite: true, canEditWaters: true, name: 'Stephan Gohlisch', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Administrator', dsgvo: true, approved: true, online: true }
+        { id: 'm1', nr: '1001', status: 'Vorstand', role: 'board_admin', canEditSite: true, canEditWaters: true, name: 'Volker Karsch', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '0201 - 67 01 80', note: '1. Vorsitzender', dsgvo: true, approved: true, online: true },
+        { id: 'm2', nr: '1002', status: 'Vorstand', role: 'board_admin', canEditSite: true, canEditWaters: true, name: 'Dr. Gerrit Schwiertz', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Stellv. Vorstand', dsgvo: true, approved: true, online: false },
+        { id: 'm3', nr: '1003', status: 'Geschäftsführung', role: 'board_admin', canEditSite: true, canEditWaters: true, name: 'Martina Karsch', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Geschäftsführung', dsgvo: true, approved: true, online: false },
+        { id: 'm4', nr: '1004', status: 'Schriftführung', role: 'member', canEditSite: false, canEditWaters: false, name: 'Alexandra Schulte-Schwiertz', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Schriftführerin', dsgvo: true, approved: true, online: false },
+        { id: 'm5', nr: '1005', status: 'Mitglied (Aktiv)', role: 'water_editor', canEditSite: false, canEditWaters: true, name: 'Bernd Schurna', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Jugendwart (Gewässer-Rechte)', dsgvo: true, approved: true, online: false },
+        { id: 'm6', nr: '1006', status: 'Mitglied (Aktiv)', role: 'water_editor', canEditSite: false, canEditWaters: true, name: 'Markus Rau', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Gewässerwart (Gewässer-Rechte)', dsgvo: true, approved: true, online: false },
+        { id: 'm7', nr: '1007', status: 'Administrator', role: 'board_admin', canEditSite: true, canEditWaters: true, name: 'Stephan Gohlisch', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Administrator', dsgvo: true, approved: true, online: true }
       ]
     };
 
@@ -1680,7 +1683,7 @@
     function renderAdminMembers() {
       const members = state.data.members || [];
       document.getElementById('adm-kpi-total').textContent = members.length;
-      document.getElementById('adm-kpi-active').textContent = members.filter(m => !m.leave && m.status !== 'Passiv').length;
+      document.getElementById('adm-kpi-active').textContent = members.filter(m => !m.leave && m.status !== 'Passives Mitglied' && m.status !== 'Passiv').length;
       document.getElementById('adm-kpi-youth').textContent = members.filter(m => !m.leave && m.status === 'Jugendgruppe').length;
       const dsgvoOk = members.filter(m => m.dsgvo).length;
       document.getElementById('adm-kpi-dsgvo').textContent = `${dsgvoOk} / ${members.length}`;
@@ -1828,7 +1831,7 @@
       if (!m) return;
       document.getElementById('m-id').value = m.id;
       document.getElementById('m-nr').value = m.nr || '';
-      document.getElementById('m-status').value = m.status || 'Aktiv (Erwachsener)';
+      document.getElementById('m-status').value = m.status || 'Mitglied (Aktiv)';
       document.getElementById('m-name').value = m.name || '';
       document.getElementById('m-birth').value = m.birth || '';
       document.getElementById('m-address').value = m.address || '';
