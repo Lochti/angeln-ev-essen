@@ -233,6 +233,10 @@
     .stat-table th, .stat-table td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--border); }
     .stat-table th { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; }
 
+    .contact-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem 1.25rem; font-size: 0.88rem; margin-bottom: 0.85rem;
+    }
+
     /* Modal & Toast */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(4px);
@@ -252,7 +256,7 @@
       .grid-4, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
-      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .grid-2, .grid-3, .grid-4, .contact-grid { grid-template-columns: 1fr; }
       .topbar-inner { justify-content: center; padding: 0.65rem max(0.85rem, env(safe-area-inset-left)); }
       .container { padding: 1.15rem max(0.85rem, env(safe-area-inset-left)) 3.5rem; }
       input, select, textarea { font-size: 16px !important; }
@@ -433,54 +437,23 @@
 
       <!-- Kontakt, Vorstand & Administrator -->
       <div class="card" style="margin-top:1rem;">
-        <span class="eyebrow">Kontakt &amp; Vereinsführung</span>
-        <h2 class="serif" style="font-size:1.25rem; margin-bottom:0.75rem;">Kontakt, Vorstand &amp; Administrator</h2>
-
-        <div class="grid grid-2" style="gap:0.75rem; font-size:0.88rem; color:var(--text); margin-bottom:1rem;">
-          <div style="display:flex; flex-direction:column; gap:0.32rem;">
-            <div><strong style="color:var(--muted);">Geschäftsstelle:</strong> Altstraße 53, 45359 Essen</div>
-            <div><strong style="color:var(--muted);">Vorstand:</strong> Volker Karsch</div>
-            <div><strong style="color:var(--muted);">Stellv. Vorstand:</strong> Dr. Gerrit Schwiertz</div>
-            <div><strong style="color:var(--muted);">Geschäftsführung:</strong> Martina Karsch</div>
-            <div><strong style="color:var(--muted);">Schriftführerin:</strong> Alexandra Schulte-Schwiertz</div>
-          </div>
-          <div style="display:flex; flex-direction:column; gap:0.32rem;">
-            <div><strong style="color:var(--muted);">Jugendwart:</strong> Bernd Schurna</div>
-            <div><strong style="color:var(--muted);">Gewässerwart:</strong> Markus Rau</div>
-            <div><strong style="color:var(--muted);">Vereinsregister:</strong> Nr. 4033 – Amtsgericht Essen</div>
-            <div><strong style="color:var(--muted);">Steuernummer:</strong> 110/5719/033-0</div>
-            <div><strong style="color:var(--muted);">Administrator:</strong> Stephan Gohlisch</div>
-          </div>
+        <span class="eyebrow">Kontakt, Vorstand &amp; Administration</span>
+        <h2 class="serif" style="font-size:1.25rem; margin-bottom:0.65rem;">A.N.G.E.L.N. e.V. Essen — Ansprechpartner</h2>
+        <div class="contact-grid">
+          <div><strong>Geschäftsstelle:</strong> Altstraße 53, 45359 Essen</div>
+          <div><strong>Vereinsregister:</strong> Nummer 4033 – Amtsgericht Essen</div>
+          <div><strong>Vorstand:</strong> Volker Karsch</div>
+          <div><strong>Steuernummer:</strong> 110/5719/033-0</div>
+          <div><strong>Stellv. Vorstand:</strong> Dr. Gerrit Schwiertz</div>
+          <div><strong>Administrator:</strong> Stephan Gohlisch</div>
+          <div><strong>Geschäftsführung:</strong> Martina Karsch</div>
+          <div><strong>Jugendwart:</strong> Bernd Schurna</div>
+          <div><strong>Schriftführerin:</strong> Alexandra Schulte-Schwiertz</div>
+          <div><strong>Gewässerwart:</strong> Markus Rau</div>
         </div>
-
-        <div class="grid grid-2" style="gap:0.75rem; padding-top:0.85rem; border-top:1px solid var(--border);">
-          <a class="btn btn-outline" style="justify-content:flex-start; gap:0.65rem; padding:0.7rem 0.95rem;" href="tel:+49201670180">
-            <span style="font-size:1.15rem;">📞</span>
-            <span style="display:flex; flex-direction:column; align-items:flex-start; line-height:1.25;">
-              <small style="color:var(--muted); font-size:0.74rem; font-weight:400;">Du kannst uns anrufen:</small>
-              <strong>0201 - 67 01 80</strong>
-            </span>
-          </a>
-          <a class="btn btn-outline" style="justify-content:flex-start; gap:0.65rem; padding:0.7rem 0.95rem;" href="mailto:info@angeln-ev-essen.de">
-            <span style="font-size:1.15rem;">✉</span>
-            <span style="display:flex; flex-direction:column; align-items:flex-start; line-height:1.25;">
-              <small style="color:var(--muted); font-size:0.74rem; font-weight:400;">E-Mail:</small>
-              <strong>info@angeln-ev-essen.de</strong>
-            </span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Gewässer-Kurzübersicht inkl. Rhein -->
-      <div class="card" style="margin-top:1rem;">
-        <span class="eyebrow">Vereinsgewässer &amp; Erlaubnisscheine</span>
-        <h2 class="serif" style="font-size:1.15rem; margin-bottom:0.45rem;">Rhein (NRW-Strecke)</h2>
-        <p style="font-size:0.86rem; color:var(--muted); margin:0 0 0.6rem;">
-          Neben unseren Kanälen, Ems, Lippe und der Unteren Ruhr ist ab sofort auch der <strong>Rhein</strong> fest in der Gewässer- und Fangstatistik-Übersicht des Vereins hinterlegt.
-        </p>
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; font-size:0.78rem; color:var(--muted);">
-          <span class="btn btn-outline" style="padding:0.25rem 0.65rem; pointer-events:none;">🌊 Rhein (NRW)</span>
-          <span class="btn btn-outline" style="padding:0.25rem 0.65rem; pointer-events:none;">Hauptfische: Zander, Hecht, Barsch, Rapfen, Barbe, Aal, Wels</span>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center; font-size:0.84rem; padding-top:0.65rem; border-top:1px solid var(--border);">
+          <a class="btn btn-outline" style="padding:0.38rem 0.85rem; font-size:0.82rem;" href="tel:+49201670180">📞 0201 - 67 01 80</a>
+          <a class="btn btn-outline" style="padding:0.38rem 0.85rem; font-size:0.82rem;" href="mailto:info@angeln-ev-essen.de">✉ info@angeln-ev-essen.de</a>
         </div>
       </div>
     </section>
@@ -710,7 +683,7 @@
         <div>
           <span class="eyebrow">Verwaltung · Vorstand &amp; Admin</span>
           <h1 class="page-title">Vereinsverwaltung</h1>
-          <p class="page-sub">Aktueller Mitgliederstand, Behörden-Fangstatistik, Ankündigungen, Termine, Gewässer &amp; Fischarten.</p>
+          <p class="page-sub">Aktueller Mitgliederstand, Rechtevergabe, Behörden-Fangstatistik, Ankündigungen, Termine, Gewässer &amp; Fischarten.</p>
         </div>
       </div>
 
@@ -754,9 +727,18 @@
             <label style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.55rem; font-size:0.88rem;">
               <input type="checkbox" id="m-dsgvo" checked /> DSGVO-Einwilligung liegt vor
             </label>
-            <label style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem; font-size:0.88rem;">
+            <label style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.55rem; font-size:0.88rem;">
               <input type="checkbox" id="m-disabled" /> Behindertenausweis vorhanden (Ermäßigung für Gewässerkarten)
             </label>
+            <div class="field" style="margin-top:0.5rem; padding-top:0.65rem; border-top:1px solid var(--border);">
+              <label>Rechtevergabe (nur Vorstand &amp; Administrator)</label>
+              <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.86rem; font-weight:400; color:var(--text);">
+                <input type="checkbox" id="m-perm-site" /> Darf Homepage, Mitglieder &amp; Rechte bearbeiten (Volker Karsch, Dr. Gerrit Schwiertz, Martina Karsch, Stephan Gohlisch)
+              </label>
+              <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.86rem; font-weight:400; color:var(--text);">
+                <input type="checkbox" id="m-perm-waters" /> Darf Gewässer bearbeiten (Markus Rau, Bernd Schurna)
+              </label>
+            </div>
             <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
               <button type="submit" class="btn btn-primary" id="member-save-btn">Mitglied speichern</button>
               <button type="button" class="btn btn-outline hidden" id="member-cancel-btn" onclick="resetMemberForm()">Abbrechen</button>
@@ -956,7 +938,7 @@
         Bitte melde Dich mit Deinen Zugangsdaten an. Deine Daten werden gemäß DSGVO vertraulich behandelt.
       </p>
       <form onsubmit="submitLogin(event)">
-        <div class="field"><label>Mitglieds-Nr. oder E-Mail</label><input class="input" id="login-user" required placeholder="z. B. 1002 oder info@angeln-ev-essen.de" /></div>
+        <div class="field"><label>Mitglieds-Nr. oder E-Mail</label><input class="input" id="login-user" required placeholder="Mitglieds-Nr. oder E-Mail eingeben" /></div>
         <div class="field"><label>Passwort</label><input class="input" type="password" id="login-pass" required placeholder="Passwort eingeben" /></div>
         <div id="login-error" class="hidden" style="color:var(--danger); font-size:0.82rem; margin-bottom:0.75rem;"></div>
         <button type="submit" class="btn btn-primary" style="width:100%;">Sicher anmelden</button>
@@ -1030,7 +1012,7 @@
         { id: 'w5', name: 'Lippe', type: 'Fluss', desc: 'Kleiner Fluss mit kurvigen Abschnitten, Unterständen und guten Beständen an Döbel, Barsch und Hecht.', permit: 'Im Kanalschein enthalten', rules: 'Nicht in Naturschutzgebieten angeln; Ufer schonen.', species: 'Döbel, Barsch, Hecht, Barbe, Brassen', bans: 'Naturschutzgebiete sind tabu.' },
         { id: 'w6', name: 'Ems', type: 'Fluss', desc: 'Ruhig fließender Fluss mit breiten Ufern, ideal für Ansitz auf Brassen und Karpfen.', permit: 'Ems-Schein – 30,00 €', rules: 'Eigener Erlaubnisschein erforderlich.', species: 'Brassen, Karpfen, Hecht, Aal, Schleie', bans: 'Nur mit gültigem Ems-Schein.' },
         { id: 'w7', name: 'Untere Ruhr', type: 'Fluss', desc: 'Von Kettwig Stauwehr über Mülheimer Gebiet bis zur Berliner Brücke in Duisburg. Abwechslungsreiche Strömung, Kiesbänke und Buhnen.', permit: 'Ruhr-Erlaubnisschein (Jahresschein)', rules: 'Besondere Streckengrenzen beachten.', species: 'Barsch, Zander, Hecht, Döbel, Barbe, Rotauge', bans: 'Schonbezirke und Wehrabstände einhalten.' },
-        { id: 'w8', name: 'Rhein (NRW-Strecke)', type: 'Fluss', desc: 'Großer Strom in NRW mit Buhnenfeldern, Strömungskanten und tiefen Rinnen.', permit: 'Rhein-Erlaubnisschein über den Verein erhältlich', rules: 'Aktuelle Schonzeiten, Mindestmaße und Wasserstände beachten.', species: 'Zander, Hecht, Barsch, Rapfen, Barbe, Aal, Wels, Friedfische', bans: 'Schifffahrtsregeln und Schonbezirke beachten.' }
+        { id: 'w8', name: 'Rhein (NRW-Strecke)', type: 'Fluss', desc: 'Strömungsreicher Hauptstrom mit Buhnenfeldern, Steinpackungen und Häfen in NRW.', permit: 'Rheinkarte NRW (über Geschäftsstelle / Verband)', rules: 'Gültiger Bundesfischereischein und Rheinkarte erforderlich. Aktuelle Pegelstände beachten.', species: 'Zander, Hecht, Flussbarsch, Wels, Barbe, Rapfen, Brassen, Aal', bans: 'Schonzeiten, Häfen/Betriebsflächen und Naturschutzgebiete beachten.' }
       ],
       fish: [
         { id: 'f1', name: 'Aal', latin: 'Anguilla anguilla', cat: 'Raubfisch', size: '45 cm', avgSize: '45–100 cm', closed: '', tip: 'Grundmontage mit Tauwurm in der Dämmerung.', isProtected: false },
@@ -1096,13 +1078,13 @@
       ],
       catches: [],
       members: [
-        { id: 'm1', nr: '1001', status: 'Vorstand / Admin', name: 'Volker Karsch', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '0201 - 67 01 80', note: '1. Vorsitzender', dsgvo: true, approved: true, online: true },
-        { id: 'm2', nr: '1002', status: 'Vorstand / Admin', name: 'Dr. Gerrit Schwiertz', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Stellv. Vorstand', dsgvo: true, approved: true, online: false },
-        { id: 'm3', nr: '1003', status: 'Vorstand / Admin', name: 'Martina Karsch', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Geschäftsführung', dsgvo: true, approved: true, online: false },
-        { id: 'm4', nr: '1004', status: 'Vorstand / Admin', name: 'Alexandra Schulte-Schwiertz', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Schriftführerin', dsgvo: true, approved: true, online: false },
-        { id: 'm5', nr: '1005', status: 'Vorstand / Admin', name: 'Bernd Schurna', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Jugendwart', dsgvo: true, approved: true, online: false },
-        { id: 'm6', nr: '1006', status: 'Vorstand / Admin', name: 'Markus Rau', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Gewässerwart', dsgvo: true, approved: true, online: false },
-        { id: 'm7', nr: '1007', status: 'Vorstand / Admin', name: 'Stephan Gohlisch', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Administrator', dsgvo: true, approved: true, online: true }
+        { id: 'm1', nr: '1001', status: 'Vorstand / Admin', role: 'board_admin', canEditSite: true, canEditWaters: true, name: 'Volker Karsch', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '0201 - 67 01 80', note: '1. Vorsitzender', dsgvo: true, approved: true, online: true },
+        { id: 'm2', nr: '1002', status: 'Vorstand / Admin', role: 'board_admin', canEditSite: true, canEditWaters: true, name: 'Dr. Gerrit Schwiertz', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Stellv. Vorstand', dsgvo: true, approved: true, online: false },
+        { id: 'm3', nr: '1003', status: 'Vorstand / Admin', role: 'board_admin', canEditSite: true, canEditWaters: true, name: 'Martina Karsch', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Geschäftsführung', dsgvo: true, approved: true, online: false },
+        { id: 'm4', nr: '1004', status: 'Aktiv (Erwachsener)', role: 'member', canEditSite: false, canEditWaters: false, name: 'Alexandra Schulte-Schwiertz', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Schriftführerin', dsgvo: true, approved: true, online: false },
+        { id: 'm5', nr: '1005', status: 'Vorstand / Admin', role: 'water_editor', canEditSite: false, canEditWaters: true, name: 'Bernd Schurna', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Jugendwart (Gewässer-Rechte)', dsgvo: true, approved: true, online: false },
+        { id: 'm6', nr: '1006', status: 'Vorstand / Admin', role: 'water_editor', canEditSite: false, canEditWaters: true, name: 'Markus Rau', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Gewässerwart (Gewässer-Rechte)', dsgvo: true, approved: true, online: false },
+        { id: 'm7', nr: '1007', status: 'Vorstand / Admin', role: 'board_admin', canEditSite: true, canEditWaters: true, name: 'Stephan Gohlisch', address: 'Altstraße 53, 45359 Essen', email: 'info@angeln-ev-essen.de', phone: '', note: 'Administrator', dsgvo: true, approved: true, online: true }
       ]
     };
 
@@ -1153,7 +1135,7 @@
         openLoginModal('member');
         return;
       }
-      if (area === 'admin' && (!state.session || state.session.role !== 'admin')) {
+      if (area === 'admin' && (!state.session || (state.session.role !== 'admin' && state.session.role !== 'water_editor'))) {
         state.pendingArea = 'admin';
         openLoginModal('admin');
         return;
@@ -1166,7 +1148,14 @@
       document.getElementById('member-subnav').classList.toggle('hidden', area !== 'member');
       document.getElementById('admin-subnav').classList.toggle('hidden', area !== 'admin');
       if (area === 'member') renderAllMember();
-      if (area === 'admin') renderAllAdmin();
+      if (area === 'admin') {
+        const isWaterOnly = state.session && state.session.role === 'water_editor';
+        document.querySelectorAll('[data-atab]').forEach(btn => {
+          btn.classList.toggle('hidden', isWaterOnly && btn.dataset.atab !== 'waters');
+        });
+        if (isWaterOnly) state.adminTab = 'waters';
+        renderAllAdmin();
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1180,6 +1169,10 @@
     }
 
     function setAdminTab(tab) {
+      if (state.session && state.session.role === 'water_editor' && tab !== 'waters') {
+        showToast('Nur Zugriff auf Gewässer-Bearbeitung (Markus Rau / Bernd Schurna).');
+        return;
+      }
       state.adminTab = tab;
       ['members','stats','ann','events','waters','fish'].forEach(t => {
         document.getElementById('atab-' + t).classList.toggle('hidden', t !== tab);
@@ -1203,6 +1196,7 @@
 
     function openContactModal() { document.getElementById('contact-modal').classList.remove('hidden'); }
     function closeContactModal() { document.getElementById('contact-modal').classList.add('hidden'); }
+
     function handleAuthButton() {
       if (state.session) {
         state.session = null;
@@ -1214,6 +1208,7 @@
         openLoginModal('member');
       }
     }
+
     function openLoginModal(targetRole) {
       const title = document.getElementById('login-modal-title');
       const desc = document.getElementById('login-modal-desc');
@@ -1221,23 +1216,27 @@
       if (err) err.classList.add('hidden');
       if (title) title.textContent = targetRole === 'admin' ? 'Vorstand / Admin Login' : 'Mitglieder-Login';
       if (desc) desc.textContent = targetRole === 'admin'
-        ? 'Dieser Bereich ist passwortgeschützt und nur für den Vorstand und Administratoren zugänglich.'
+        ? 'Dieser Bereich ist passwortgeschützt und nur für Vorstand, Administratoren und Gewässer-Verantwortliche zugänglich.'
         : 'Bitte melde Dich mit Deiner Mitglieds-Nr. / E-Mail und Passwort an. Deine Daten sind gemäß DSGVO geschützt.';
       document.getElementById('login-modal').classList.remove('hidden');
     }
     function closeLoginModal() { document.getElementById('login-modal').classList.add('hidden'); }
+
     function submitLogin(e) {
       e.preventDefault();
       const user = (document.getElementById('login-user').value || '').trim().toLowerCase();
       const pass = document.getElementById('login-pass').value || '';
       const err = document.getElementById('login-error');
-      const isAdmin = (user === 'admin' || user === '1001' || user === 'info@angeln-ev-essen.de') && pass === 'vorstand2026';
-      const isMember = (user === '1002' || user === 'slochthowe' || user === 'max@beispiel.de' || user === '1003') && pass === 'mitglied2026';
-      if (isAdmin) {
+      const isBoardAdmin = (user === 'admin' || user === '1001' || user === '1002' || user === '1003' || user === '1007' || user === 'info@angeln-ev-essen.de') && pass === 'vorstand2026';
+      const isWaterEditor = (user === '1005' || user === '1006' || user === 'bernd' || user === 'markus') && pass === 'gewaesser2026';
+      const isMember = (user === '1004' || user === 'slochthowe' || user === 'max@beispiel.de') && pass === 'mitglied2026';
+      if (isBoardAdmin) {
         state.session = { role: 'admin', user, name: 'Vorstand / Admin' };
+      } else if (isWaterEditor) {
+        state.session = { role: 'water_editor', user, name: 'Gewässer-Verwaltung' };
       } else if (isMember) {
         if (state.pendingArea === 'admin') {
-          err.textContent = 'Kein Zugriff: Dieser Bereich ist nur für Vorstand / Admin.';
+          err.textContent = 'Kein Zugriff: Homepage nur durch Vorstand/Admin, Gewässer nur durch Markus Rau & Bernd Schurna.';
           err.classList.remove('hidden');
           return;
         }
@@ -1250,11 +1249,12 @@
       document.getElementById('btn-auth').textContent = 'Abmelden';
       document.getElementById('login-pass').value = '';
       closeLoginModal();
-      const target = state.pendingArea || (state.session.role === 'admin' ? 'admin' : 'member');
+      const target = state.pendingArea || (state.session.role === 'member' ? 'member' : 'admin');
       state.pendingArea = null;
       setArea(target);
       showToast(`Willkommen (${state.session.name})!`);
     }
+
     function closeDocModal() { document.getElementById('doc-modal').classList.add('hidden'); }
 
     function openDocModal(doc) {
@@ -1324,9 +1324,9 @@
       const pubAnn = document.getElementById('public-announcements-list');
       if (pubAnn) pubAnn.innerHTML = annHtml;
 
-      const waterPills = document.getElementById('start-water-pills');
-      if (waterPills) {
-        waterPills.innerHTML = state.data.waters.map(w => `
+      const pillsEl = document.getElementById('start-water-pills');
+      if (pillsEl) {
+        pillsEl.innerHTML = state.data.waters.map(w => `
           <button class="pill-btn" onclick="setMemberTab('gewaesser')">${esc(w.name)}</button>`).join('');
       }
 
@@ -1341,7 +1341,7 @@
 
     function getCurrentMember() {
       const members = state.data.members || [];
-      return members.find(m => m.id === 'm2') || members[0] || null;
+      return members.find(m => m.id === 'm4') || members[0] || null;
     }
 
     function renderMyProfile() {
@@ -1725,10 +1725,11 @@
             <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.2rem;">
               <strong>${esc(m.name)}</strong>
               <span class="badge">Nr. ${esc(m.nr)}</span>
-              ${m.note ? `<span class="badge badge-gold">${esc(m.note)}</span>` : ''}
               ${m.online ? '<span class="badge badge-success">● Online</span>' : ''}
               <span class="badge ${isApproved ? 'badge-success' : 'badge-gold'}">${isApproved ? 'Freigegeben' : 'Wartet'}</span>
               <span class="badge ${m.leave ? 'badge-danger' : 'badge-gold'}">${esc(m.leave ? 'Ausgetreten' : m.status)}</span>
+              ${m.canEditSite ? '<span class="badge badge-gold">Homepage-Rechte</span>' : ''}
+              ${m.canEditWaters ? '<span class="badge badge-success">Gewässer-Rechte</span>' : ''}
               ${m.dsgvo ? '<span class="badge badge-success">DSGVO OK</span>' : '<span class="badge badge-danger">DSGVO fehlt</span>'}
               ${m.disabledCard ? '<span class="badge badge-gold">♿ Behindertenausweis (Ermäßigung)</span>' : ''}
             </div>
@@ -1784,6 +1785,10 @@
 
     function saveMember(e) {
       e.preventDefault();
+      if (!state.session || state.session.role !== 'admin') {
+        showToast('Nur Vorstand & Administrator dürfen Mitglieder und Rechte bearbeiten.');
+        return;
+      }
       const editId = document.getElementById('m-id').value;
       const existing = editId ? state.data.members.find(m => m.id === editId) : null;
       const memberData = {
@@ -1802,13 +1807,15 @@
         note: document.getElementById('m-note').value.trim(),
         dsgvo: document.getElementById('m-dsgvo').checked,
         disabledCard: document.getElementById('m-disabled').checked,
+        canEditSite: document.getElementById('m-perm-site').checked,
+        canEditWaters: document.getElementById('m-perm-waters').checked,
         approved: existing ? existing.approved !== false : true,
         online: existing ? !!existing.online : false
       };
       if (editId) {
         const idx = state.data.members.findIndex(m => m.id === editId);
         if (idx !== -1) state.data.members[idx] = memberData;
-        showToast('Mitglied aktualisiert!');
+        showToast('Mitglied & Rechte aktualisiert!');
       } else {
         state.data.members.unshift(memberData);
         showToast('Mitglied hinzugefügt!');
@@ -1834,6 +1841,8 @@
       document.getElementById('m-note').value = m.note || '';
       document.getElementById('m-dsgvo').checked = !!m.dsgvo;
       document.getElementById('m-disabled').checked = !!m.disabledCard;
+      document.getElementById('m-perm-site').checked = !!m.canEditSite;
+      document.getElementById('m-perm-waters').checked = !!m.canEditWaters;
       document.getElementById('member-form-title').textContent = 'Mitglied bearbeiten';
       document.getElementById('member-save-btn').textContent = 'Änderungen speichern';
       document.getElementById('member-cancel-btn').classList.remove('hidden');
@@ -1844,6 +1853,8 @@
       document.getElementById('m-id').value = '';
       document.getElementById('m-dsgvo').checked = true;
       document.getElementById('m-disabled').checked = false;
+      document.getElementById('m-perm-site').checked = false;
+      document.getElementById('m-perm-waters').checked = false;
       document.getElementById('member-form-title').textContent = 'Neues Mitglied anlegen';
       document.getElementById('member-save-btn').textContent = 'Mitglied speichern';
       document.getElementById('member-cancel-btn').classList.add('hidden');
@@ -1851,6 +1862,10 @@
 
     function saveWater(e) {
       e.preventDefault();
+      if (!state.session || (state.session.role !== 'admin' && state.session.role !== 'water_editor')) {
+        showToast('Gewässer dürfen nur von Markus Rau und Bernd Schurna geändert werden.');
+        return;
+      }
       const editId = document.getElementById('w-id').value;
       const waterData = {
         id: editId || ('w_' + Date.now()),
